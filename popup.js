@@ -183,3 +183,13 @@ chrome.runtime.onMessage.addListener((msg) => {
 });
 
 init();
+
+// Donación (PayPal.me con monto elegido)
+(() => {
+  const amount = document.getElementById('donateAmount');
+  const btn = document.getElementById('donateBtn');
+  if (!amount || !btn) return;
+  const update = () => { btn.href = `https://www.paypal.com/paypalme/soydanielamoros/${amount.value}USD`; };
+  amount.addEventListener('change', update);
+  update();
+})();
