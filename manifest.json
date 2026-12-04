@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Grabadora de Llamadas",
   "short_name": "Grabadora",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Graba el audio de tus videollamadas (pestaña + micrófono) en segundo plano y descárgalo en MP3 o WAV.",
   "minimum_chrome_version": "116",
   "permissions": [
