@@ -2,7 +2,9 @@
   "manifest_version": 3,
   "name": "Grabadora de Llamadas",
   "short_name": "Grabadora",
-  "version": "1.2.1",
+  "version": "1.2.2",
+  "author": "Daniel Amorós",
+  "homepage_url": "https://danielamoros.com/",
   "description": "Graba el audio de tus videollamadas (pestaña + micrófono) en segundo plano y descárgalo en MP3 o WAV.",
   "minimum_chrome_version": "116",
   "permissions": [

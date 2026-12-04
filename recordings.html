@@ -13,6 +13,9 @@
     .logo img { border-radius: 9px; }
     h1 { font-size: 24px; letter-spacing: -.02em; margin: 0; }
     .usage { font-size: 13px; color: var(--muted); }
+    .credit { margin-top: 40px; text-align: center; font-size: 12.5px; color: var(--faint); }
+    .credit a { color: var(--muted); font-weight: 600; text-decoration: none; }
+    .credit a:hover { color: var(--text); text-decoration: underline; }
     .hright { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .donate { text-decoration: none; gap: 6px; }
     .donate svg { width: 14px; height: 14px; color: #f472b6; }
@@ -71,6 +74,7 @@
     </header>
     <div class="list" id="list"></div>
     <div class="empty hidden" id="empty"><b>Aún no hay grabaciones</b>Abre la pestaña de tu llamada y pulsa “Grabar esta pestaña” en la extensión.</div>
+    <footer class="credit">Grabadora de Llamadas · Hecho por <a href="https://danielamoros.com/" target="_blank" rel="noopener">Daniel Amorós</a> · <a href="https://danielamoros.com/" target="_blank" rel="noopener">danielamoros.com</a></footer>
   </main>
 
   <dialog id="askDialog">

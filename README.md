@@ -35,6 +35,9 @@ Ambos datos se agregan al prompt para la IA. Meet no tiene API para esto: si Goo
 - Calidad "Voz" (16 kHz mono): ~15 MB/h en MP3 64 kbps. "Alta": 44.1 kHz.
 - Si Chrome se cierra a mitad de llamada, lo grabado se recupera en la Biblioteca.
 
+## Autor
+Hecho por **Daniel Amorós** — [danielamoros.com](https://danielamoros.com/)
+
 ## Apoya el proyecto
 Si la extensión te ahorra tiempo, puedes invitarme un café: **[Donar 5 USD con PayPal](https://www.paypal.com/paypalme/soydanielamoros/5USD)** 💜
 
