@@ -15,11 +15,20 @@ function wavHeader(sampleRate, numSamples) {
 }
 
 self.onmessage = async (e) => {
-  const { jobId, recId, format, kbps = 64 } = e.data;
+  const { jobId, recId, format, kbps = 64, start = 0, end = Infinity } = e.data;
   try {
     const rec = await GrabadoraDB.getRecording(recId);
     if (!rec) throw new Error('No se encontró la grabación');
-    const total = Math.max(1, rec.samples || 1);
+    const total = Math.max(1, Math.min(rec.samples || 1, end) - start);
+    let pos = 0; // muestra inicial del chunk actual
+    /** Recorta el chunk al rango [start, end); null si queda fuera. */
+    const clip = (data) => {
+      const pcm = new Int16Array(data);
+      const s = pos, e2 = pos + pcm.length;
+      pos = e2;
+      if (e2 <= start || s >= end) return null;
+      return pcm.subarray(Math.max(0, start - s), Math.min(pcm.length, end - s));
+    };
     let processed = 0;
     let lastPct = -1;
     const progress = () => {
@@ -32,8 +41,10 @@ self.onmessage = async (e) => {
       const parts = [];
       let count = 0;
       await GrabadoraDB.forEachChunk(recId, (data) => {
-        parts.push(data);
-        count += data.byteLength / 2;
+        const pcm = clip(data);
+        if (!pcm) return;
+        parts.push(pcm);
+        count += pcm.length;
         processed = count;
         progress();
       });
@@ -43,7 +54,8 @@ self.onmessage = async (e) => {
       const parts = [];
       const BLOCK = 1152 * 20;
       await GrabadoraDB.forEachChunk(recId, (data) => {
-        const pcm = new Int16Array(data);
+        const pcm = clip(data);
+        if (!pcm) return;
         for (let i = 0; i < pcm.length; i += BLOCK) {
           const out = enc.encodeBuffer(pcm.subarray(i, i + BLOCK));
           if (out.length) parts.push(out);
@@ -51,8 +63,8 @@ self.onmessage = async (e) => {
         processed += pcm.length;
         progress();
       });
-      const end = enc.flush();
-      if (end.length) parts.push(end);
+      const tail = enc.flush();
+      if (tail.length) parts.push(tail);
       blob = new Blob(parts, { type: 'audio/mpeg' });
     }
     self.postMessage({ jobId, type: 'done', blob });

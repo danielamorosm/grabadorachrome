@@ -29,6 +29,16 @@ Mientras grabas una llamada de Meet, la extensión observa la página:
 - **Subtítulos (CC)**: si los activas en Meet, se guardan con el nombre de cada persona. Es lo más fiable. Se pueden bajar como `.txt` desde el diálogo de Prompt IA.
 Ambos datos se agregan al prompt para la IA. Meet no tiene API para esto: si Google cambia su página puede dejar de funcionar; en ese caso queda el mapa Tú/Otros.
 
+## Transcribir y resumir con IA (v1.3)
+En la Biblioteca, **✨ Resumir con IA** transcribe y analiza la llamada sin salir de la extensión, con **tu propia clave de API**:
+- **Gemini (Google)**: escucha el audio y transcribe con hablantes. Tiene nivel gratuito.
+- **ChatGPT (OpenAI)**: transcribe el audio en partes de 10 min (sin distinguir hablantes) y analiza.
+- **Claude (Anthropic)**: solo analiza el texto; su API no acepta audio, así que necesitas también Gemini o ChatGPT para transcribir.
+
+La transcripción se guarda con la grabación, así que pedir otro resultado (pendientes, minuta, coaching…) no vuelve a cobrar la transcripción. El audio que se sube a Gemini se borra de Google al terminar.
+
+**Seguridad de las claves** (`lib/vault.js`): se guardan cifradas con AES-256-GCM. La llave de cifrado se genera en el navegador como *no exportable*, así que copiar los datos guardados de la extensión no sirve para usar las claves. Con un **PIN** opcional (PBKDF2-SHA256, 600 000 iteraciones) quedan protegidas incluso si alguien copia el perfil completo de Chrome. Recomendado: poner un límite de gasto en la cuenta de cada proveedor.
+
 ## Notas
 - Formato por defecto: **MP3** (se puede cambiar a "Preguntar" o WAV en el menú).
 - Por seguridad, Chrome solo deja **iniciar** la captura con un clic en la extensión o el atajo.
@@ -46,4 +56,5 @@ Si la extensión te ahorra tiempo, puedes invitarme un café: **[Donar 5 USD con
 - `offscreen.js` + `pcm-worklet.js` — captura, mezcla y guardado PCM en IndexedDB.
 - `encoder-worker.js` + `vendor/lame.min.js` — exporta WAV / MP3.
 - `content/widget.js` — widget flotante; `content/meet-detector.js` — fin de llamada en Meet.
-- `popup.*`, `onboarding.*`, `recordings.*` — interfaz.
+- `popup.*`, `onboarding.*`, `recordings.*` — interfaz; `recordings-ai.js` — transcribir y resumir con IA.
+- `lib/ai.js` — llamadas a Gemini, OpenAI y Claude; `lib/vault.js` — cifrado de las claves de API.

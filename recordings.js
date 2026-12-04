@@ -38,12 +38,14 @@ async function render() {
             <span>${r.sampleRate === 16000 ? 'Voz 16 kHz' : (r.sampleRate / 1000).toFixed(1) + ' kHz'}</span>
             <span>≈ ${fmtBytes(r.samples * 2)} en WAV</span>
             ${r.participants && r.participants.length ? `<span title="${esc(r.participants.join(', '))}">${r.participants.length} participante${r.participants.length === 1 ? '' : 's'}</span>` : ''}
+            ${r.ai && r.ai.transcript ? '<span class="badge ok" title="Ya tiene transcripción guardada">Transcrita</span>' : ''}
             ${badge}
           </div>
         </div>
         <div class="actions">
           <button class="btn sm icon" data-act="play" title="Escuchar" aria-label="Escuchar" ${dis}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
-          <button class="btn sm ai" data-act="prompt" title="Generar prompt para transcribir y resumir con IA" ${live ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6 5.6 1.9-5.6 1.9L12 17l-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>Prompt IA</button>
+          <button class="btn sm go" data-act="ai" title="Transcribir y resumir con tu clave de Gemini, ChatGPT o Claude" ${live ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6 5.6 1.9-5.6 1.9L12 17l-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>Resumir con IA</button>
+          <button class="btn sm ai" data-act="prompt" title="Generar prompt para transcribir y resumir con IA" ${live ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6 5.6 1.9-5.6 1.9L12 17l-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>Solo prompt</button>
           <button class="btn sm" data-act="dl" data-fmt="mp3" ${dis}>MP3</button>
           <button class="btn sm" data-act="dl" data-fmt="wav" ${dis}>WAV</button>
           <button class="btn sm icon danger" data-act="del" title="Eliminar" aria-label="Eliminar" ${live ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
@@ -127,6 +129,7 @@ $('list').addEventListener('click', async (e) => {
   if (b.dataset.act === 'dl') download(id, b.dataset.fmt, item);
   if (b.dataset.act === 'play') play(id, item);
   if (b.dataset.act === 'prompt') openPrompt(id);
+  if (b.dataset.act === 'ai') openAI(id);
   if (b.dataset.act === 'del') {
     if (b.dataset.confirm) {
       await GrabadoraDB.deleteRecording(id);
