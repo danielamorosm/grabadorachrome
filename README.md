@@ -1,76 +1,115 @@
-# Grabadora de Llamadas (Chrome / Edge)
+<div align="center">
 
-Graba el audio de una pestaña (Meet, Zoom web, Teams web, YouTube…) **mezclado con tu micrófono**, en segundo plano, con una ventanita flotante, y lo descarga en **MP3 o WAV**. Opcionalmente lo transcribe y resume con IA usando **tu propia clave**.
+<img src="icons/icon128.png" width="96" alt="Grabadora de Llamadas">
 
-**Todo se queda en tu computadora.** No hay servidor del autor: las grabaciones viven en IndexedDB del navegador y, solo si usas la IA, el audio va directo al proveedor que elijas (Gemini, OpenAI o Claude). El código está aquí para que lo revises.
+# Grabadora de Llamadas
+
+**Graba el audio de tus videollamadas en Chrome, en archivos ligeros, y conviértelas en transcripciones y minutas con IA.**
+
+Gratis · Código abierto · Sin servidores · Para Chrome y Edge
+
+[Cómo funciona (artículo)](https://danielamoros.com/grabar-videollamadas-chrome/) · [Instalar](#instalar) · [Usar](#usar) · [IA](#transcribir-y-resumir-con-ia) · [Privacidad](#privacidad)
+
+</div>
+
+<p align="center">
+  <img src="https://danielamoros.com/wp-content/uploads/2026/12/grabadora-llamadas-biblioteca.webp" alt="Biblioteca de la Grabadora de Llamadas" width="760">
+</p>
+
+## Por qué existe
+
+Grabar tus reuniones es una gran práctica: puedes retomar cualquier tema semanas después, con las palabras exactas de quien lo dijo. Pero las opciones que había no me convencían. Los resúmenes automáticos de las plataformas te dan un resumen, no la llamada completa, y grabar con OBS deja archivos de unos 3 GB por hora.
+
+Esta extensión graba **solo el audio**: la pestaña de la llamada mezclada con tu micrófono, en MP3. Una hora pesa unos **15 MB**.
+
+La historia completa, con tutorial paso a paso, está en el blog: **[Grabar videollamadas en Chrome: así funciona mi grabadora gratis y de código abierto](https://danielamoros.com/grabar-videollamadas-chrome/)**.
+
+## Qué hace
+
+| | |
+| --- | --- |
+| 🎙️ **Graba pestaña + micrófono** | Meet, Zoom web, Teams web o cualquier pestaña, en segundo plano, con una ventanita flotante. |
+| 🪶 **Archivos ligeros** | MP3 calidad voz (~15 MB por hora) o WAV si lo prefieres. |
+| 🗣️ **Sabe quién habla** | Mapa de tramos Tú / Otros y, en Google Meet, nombres de participantes y subtítulos. |
+| 📝 **Transcribe y resume** | Con Gemini u OpenAI usando tu propia clave, o con un prompt listo para la IA que ya pagas. |
+| ⏱️ **Reproductor sincronizado** | Toca cualquier `[mm:ss]` de la transcripción y escuchas ese momento. |
+| 🛟 **No pierdes nada** | Autoguardado: si Chrome se cierra a media llamada, lo grabado se recupera. |
+| 📂 **Carga audios** | Sube MP3, M4A, WAV, MP4 o WebM grabados en otro lado y transcríbelos igual. |
 
 ## Instalar
-Desde la **Chrome Web Store** (recomendado: se actualiza sola). <!-- TODO: enlace a la ficha -->
 
-O a mano, desde el código:
-1. Abre `chrome://extensions` (o `edge://extensions`).
-2. Activa **Modo de desarrollador**.
-3. **Cargar descomprimida** → selecciona esta carpeta.
-4. Se abre una página de bienvenida: pulsa **Permitir micrófono**.
+**Chrome Web Store:** muy pronto (se actualiza sola). <!-- TODO: enlace a la ficha -->
+
+Mientras tanto, desde el código:
+
+1. Descarga este repositorio (**Code → Download ZIP**) y descomprímelo, o clónalo.
+2. Abre `chrome://extensions` (o `edge://extensions`).
+3. Activa **Modo de desarrollador**.
+4. **Cargar descomprimida** y elige la carpeta.
+5. En la página de bienvenida, pulsa **Permitir micrófono**.
 
 ## Usar
-- En la pestaña de la llamada: icono de la extensión → **Grabar esta pestaña**, o con el atajo `Alt+Shift+R` (Windows y Linux) / `⌥ Option+Shift+R` (Mac).
-- Puedes cerrar el menú: la grabación sigue (vive en un *offscreen document*).
-- Ventanita flotante: arrástrala, **–** la minimiza a un punto, el ojo la oculta (modo discreto), el botón de pantalla la **saca** a una mini-ventana que queda siempre al frente.
-- Finaliza con el botón, con el mismo atajo, cerrando la pestaña o colgando en Google Meet (detección automática).
-- El atajo se puede cambiar en `chrome://extensions/shortcuts`. En Linux, si `Alt+Shift` cambia la distribución del teclado en tu escritorio, asigna otro ahí.
-- Archivos en `Descargas/Grabaciones/`. Todo queda también en la **Biblioteca** (icono de nota musical) para volver a descargar en otro formato.
 
-## Prompt para IA (v1.1)
-En la Biblioteca, cada grabación tiene **✨ Prompt IA**: eliges para qué lo quieres (resumen general, lista de pendientes, minuta para correo con acuerdos, recomendaciones sobre cómo llevaste la llamada o solo transcripción), y genera un prompt listo para pegar en ChatGPT / Gemini / Claude junto con el MP3.
+1. Entra a tu llamada en una pestaña del navegador.
+2. Icono de la extensión → **Grabar esta pestaña**, o el atajo:
 
-El prompt incluye metadatos medidos por la grabadora:
-- **Mapa de quién habla**: tramos de "Tú" (micrófono) vs "Otros" (audio de la llamada) y % de tiempo de habla.
-- **Participantes** leídos de Google Meet (mejor esfuerzo; editables en el diálogo).
-- Tu nombre y un contexto opcional.
+   | Sistema | Atajo |
+   | --- | --- |
+   | Windows y Linux | `Alt` + `Shift` + `R` |
+   | Mac | `⌥ Option` + `Shift` + `R` |
 
-## Identificar quién habla en Google Meet (v1.2)
-Mientras grabas una llamada de Meet, la extensión observa la página:
-- **Indicador de audio de cada recuadro**: cuando Meet anima las barritas de alguien, se registra su nombre y el tramo de tiempo. La ventanita muestra en vivo `🗣 Nombre`.
-- **Subtítulos (CC)**: si los activas en Meet, se guardan con el nombre de cada persona. Es lo más fiable. Se pueden bajar como `.txt` desde el diálogo de Prompt IA.
-Ambos datos se agregan al prompt para la IA. Meet no tiene API para esto: si Google cambia su página puede dejar de funcionar; en ese caso queda el mapa Tú/Otros.
+   Puedes cambiarlo en `chrome://extensions/shortcuts`. En Linux, si `Alt+Shift` cambia la distribución del teclado, asigna otro ahí.
+3. Cierra el menú si quieres: la grabación sigue. La ventanita flotante se arrastra, se minimiza a un punto, se oculta o se saca a una mini-ventana siempre al frente.
+4. Termina con el botón, con el mismo atajo, cerrando la pestaña o colgando en Google Meet (se detecta solo).
 
-## Transcribir y resumir con IA (v1.3)
-En la Biblioteca, **✨ Resumir con IA** transcribe y analiza la llamada sin salir de la extensión, con **tu propia clave de API**:
-- **Gemini (Google)**: escucha el audio y transcribe con hablantes. Tiene nivel gratuito.
-- **ChatGPT (OpenAI)**: transcribe el audio en partes de 10 min (sin distinguir hablantes) y analiza.
-- **Claude (Anthropic)**: solo analiza el texto; su API no acepta audio, así que necesitas también Gemini o ChatGPT para transcribir.
+El archivo queda en `Descargas/Grabaciones/` y también en la **Biblioteca** de la extensión.
 
-La transcripción se guarda con la grabación, así que pedir otro resultado (pendientes, minuta, coaching…) no vuelve a cobrar la transcripción. El audio que se sube a Gemini se borra de Google al terminar.
+> Solo graba llamadas abiertas en el navegador. Las apps de escritorio (Zoom o Teams instalados) no.
 
-**Seguridad de las claves** (`lib/vault.js`): se guardan cifradas con AES-256-GCM. La llave de cifrado se genera en el navegador como *no exportable*, así que copiar los datos guardados de la extensión no sirve para usar las claves. Con un **PIN** opcional (PBKDF2-SHA256, 600 000 iteraciones) quedan protegidas incluso si alguien copia el perfil completo de Chrome. Recomendado: poner un límite de gasto en la cuenta de cada proveedor.
+## Transcribir y resumir con IA
 
-## Novedades v1.4–1.5
-- **Cargar audio**: sube un audio o video (MP3, M4A, WAV, MP4, WebM…) grabado en otro lado y transcríbelo igual.
-- **Transcripción por partes**: llamadas largas se transcriben en segmentos y se verifica que no falten tramos (marca los huecos si los hay).
-- **Reproductor sincronizado**: escucha la llamada junto a la transcripción; la línea que suena se resalta y al mover la barra salta al tramo correspondiente. Clic en cualquier `[mm:ss]` para ir a ese momento.
-- **Instrucciones editables**: el prompt por defecto de cada resultado se puede ajustar (se guarda) y se pueden añadir comentarios solo para una regeneración.
-- **Regenerar resumen** sin volver a transcribir (no vuelve a cobrar el audio).
+Tres caminos, elige el que te acomode:
 
-## Notas
-- Formato por defecto: **MP3** (se puede cambiar a "Preguntar" o WAV en el menú).
-- Por seguridad, Chrome solo deja **iniciar** la captura con un clic en la extensión o el atajo.
-- Calidad "Voz" (16 kHz mono): ~15 MB/h en MP3 64 kbps. "Alta": 44.1 kHz.
-- Si Chrome se cierra a mitad de llamada, lo grabado se recupera en la Biblioteca.
+- **Whisper en tu computadora** (gratis, sin internet): descarga el MP3 y transcríbelo con [Whisper](https://github.com/openai/whisper).
+- **Dentro de la extensión, con tu propia clave**:
+  - **Gemini (Google):** transcribe distinguiendo hablantes. Tiene capa gratuita ([Google AI Studio](https://aistudio.google.com)).
+  - **ChatGPT (OpenAI):** transcribe en partes de 10 minutos, sin distinguir hablantes.
+  - **Claude (Anthropic):** solo analiza texto (su API no acepta audio).
+- **Solo prompt:** genera las instrucciones listas para pegar en ChatGPT, Gemini o Claude junto con el audio o la transcripción.
+
+Con la transcripción pides resumen, minuta, pendientes o recomendaciones. Las instrucciones se pueden editar y se guardan, y puedes regenerar un resumen sin volver a pagar la transcripción.
+
+## Privacidad
+
+- **No hay servidor del autor.** Las grabaciones y transcripciones viven solo en tu navegador (IndexedDB) y en tu carpeta de Descargas.
+- Si usas la IA, el audio va **directo** de tu computadora al proveedor que elijas. El que se sube a Gemini se borra de Google al terminar.
+- Las claves de API se guardan cifradas con **AES-256-GCM** y una llave no exportable que crea el navegador. PIN opcional (PBKDF2-SHA256, 600 000 iteraciones). Recomendado: pon un límite de gasto en cada proveedor.
+- Avisa siempre a los participantes antes de grabar; las leyes cambian según el país.
+
+## Estructura del código
+
+| Archivo | Qué hace |
+| --- | --- |
+| `background.js` | Service worker, orquesta todo. |
+| `offscreen.js`, `pcm-worklet.js` | Captura, mezcla y guardado PCM en IndexedDB. |
+| `encoder-worker.js`, `vendor/lame.min.js` | Exporta a WAV y MP3. |
+| `content/widget.js`, `content/meet-detector.js` | Ventanita flotante y detección de fin de llamada en Meet. |
+| `popup.*`, `onboarding.*`, `recordings.*` | Interfaz y Biblioteca. |
+| `recordings-ai.js`, `lib/ai.js`, `lib/prompts.js` | Transcripción y resúmenes con Gemini, OpenAI y Claude. |
+| `lib/vault.js` | Cifrado de las claves de API. |
+
+¿Encontraste un error o tienes una idea? Abre un [issue](https://github.com/danielamorosm/grabadorachrome/issues) o un pull request.
 
 ## Licencia
-[MIT](LICENSE). `vendor/lame.min.js` es [lamejs](https://github.com/zhuker/lamejs) (LGPL v3) y conserva su propia licencia.
 
-## Autor
-Hecho por **Daniel Amorós** — [danielamoros.com](https://danielamoros.com/)
+[MIT](LICENSE): úsala, revísala y adáptala libremente. `vendor/lame.min.js` es [lamejs](https://github.com/zhuker/lamejs) (LGPL v3) y conserva su propia licencia.
 
-## Apoya el proyecto
-Si la extensión te ahorra tiempo, puedes invitarme un café: **[Donar 5 USD con PayPal](https://www.paypal.com/paypalme/soydanielamoros/5USD)** 💜
+---
 
-## Archivos
-- `background.js` — service worker, orquesta todo.
-- `offscreen.js` + `pcm-worklet.js` — captura, mezcla y guardado PCM en IndexedDB.
-- `encoder-worker.js` + `vendor/lame.min.js` — exporta WAV / MP3.
-- `content/widget.js` — widget flotante; `content/meet-detector.js` — fin de llamada en Meet.
-- `popup.*`, `onboarding.*`, `recordings.*` — interfaz; `recordings-ai.js` — transcribir y resumir con IA.
-- `lib/ai.js` — llamadas a Gemini, OpenAI y Claude; `lib/vault.js` — cifrado de las claves de API.
+<div align="center">
+
+Hecho con mucho amor por **Daniel Amorós** · [danielamoros.com](https://danielamoros.com/)
+
+Si te ahorra tiempo, puedes [invitarme un café](https://www.paypal.com/paypalme/soydanielamoros/5USD) ☕
+
+</div>
