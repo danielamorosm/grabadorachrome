@@ -15,10 +15,10 @@ function wavHeader(sampleRate, numSamples) {
 }
 
 self.onmessage = async (e) => {
-  const { jobId, recId, format, kbps = 64, start = 0, end = Infinity } = e.data;
+  const { jobId, recId, format, kbps = 64, start = 0, end = Infinity, errNotFound } = e.data;
   try {
     const rec = await GrabadoraDB.getRecording(recId);
-    if (!rec) throw new Error('No se encontró la grabación');
+    if (!rec) throw new Error(errNotFound || 'Recording not found');
     const total = Math.max(1, Math.min(rec.samples || 1, end) - start);
     let pos = 0; // muestra inicial del chunk actual
     /** Recorta el chunk al rango [start, end); null si queda fuera. */

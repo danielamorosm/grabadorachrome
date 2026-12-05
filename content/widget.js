@@ -1,6 +1,7 @@
 /* Widget flotante de grabación. Se inyecta en la pestaña grabada (Shadow DOM aislado).
  * Modos: completo / mini (punto) / oculto. Botón "Sacar" → Document Picture-in-Picture (siempre al frente). */
 (() => {
+  const _w = (k, s) => (chrome.i18n && chrome.i18n.getMessage(k, s)) || k;
   const prev = window.__grabadoraWidget;
   if (prev) {
     if (prev.alive()) { prev.refresh(); return; }
@@ -202,12 +203,12 @@
   function template(v, m) {
     const toast = toastText ? `<div class="toast">${esc(toastText)}</div>` : '';
     if (v === 'rec' && m === 'mini') {
-      return `<button class="mini" data-drag data-act="expand" title="Grabando · clic para abrir"><span class="dot ${st.status}"></span><span class="time" data-time></span></button>`;
+      return `<button class="mini" data-drag data-act="expand" title="${_w('w_miniTitle')}"><span class="dot ${st.status}"></span><span class="time" data-time></span></button>`;
     }
     if (v === 'rec') {
       const paused = st.status === 'paused';
       const busy = st.status === 'starting' || st.status === 'stopping';
-      const label = { recording: 'Grabando', paused: 'En pausa', starting: 'Iniciando…', stopping: 'Guardando…' }[st.status] || '';
+      const label = ({ recording: _w('st_recording'), paused: _w('st_paused'), starting: _w('st_starting'), stopping: _w('st_stopping') })[st.status] || '';
       const micAvailable = st.includeMic && st.micOk;
       return `
         <div class="card ${st.status}">
@@ -215,41 +216,41 @@
             <span class="grip">${ICONS.grip}</span>
             <div class="status"><span class="dot"></span><span class="time" data-time>00:00</span><span class="label">${label}</span></div>
             <div class="icons">
-              ${hasPip() ? `<button class="ib" data-act="pip" title="${pipWin ? 'Volver a la página' : 'Sacar en ventana flotante (siempre al frente)'}">${pipWin ? ICONS.unpip : ICONS.pip}</button>` : ''}
-              ${pipWin ? '' : `<button class="ib" data-act="mini" title="Minimizar a un punto">${ICONS.min}</button>
-              <button class="ib" data-act="hide" title="Ocultar (modo discreto)">${ICONS.hide}</button>`}
+              ${hasPip() ? `<button class="ib" data-act="pip" title="${pipWin ? _w('w_backToPage') : _w('w_pipOut')}">${pipWin ? ICONS.unpip : ICONS.pip}</button>` : ''}
+              ${pipWin ? '' : `<button class="ib" data-act="mini" title="${_w('w_minimize')}">${ICONS.min}</button>
+              <button class="ib" data-act="hide" title="${_w('w_hide')}">${ICONS.hide}</button>`}
             </div>
           </div>
           <div class="title" title="${esc(st.tabTitle)}">${esc(st.tabTitle)}</div>
           <div class="meters">
-            <div class="meter" title="Audio de la pestaña">${ICONS.speaker}<div class="bar"><div class="fill" data-lvl="tab"></div></div></div>
-            <div class="meter ${micAvailable && !st.micMuted ? '' : 'off'}" title="${micAvailable ? 'Micrófono' : 'Micrófono no disponible'}">${micAvailable && !st.micMuted ? ICONS.mic : ICONS.micOff}<div class="bar"><div class="fill" data-lvl="mic"></div></div></div>
+            <div class="meter" title="${_w('w_tabAudio')}">${ICONS.speaker}<div class="bar"><div class="fill" data-lvl="tab"></div></div></div>
+            <div class="meter ${micAvailable && !st.micMuted ? '' : 'off'}" title="${micAvailable ? _w('w_micOn') : _w('w_micNA')}">${micAvailable && !st.micMuted ? ICONS.mic : ICONS.micOff}<div class="bar"><div class="fill" data-lvl="mic"></div></div></div>
           </div>
           <div class="actions">
-            <button class="btn ghost" data-act="${paused ? 'resume' : 'pause'}" title="${paused ? 'Reanudar' : 'Pausar'}" ${busy ? 'disabled' : ''}>${paused ? ICONS.play : ICONS.pause}</button>
-            ${micAvailable ? `<button class="btn ghost ${st.micMuted ? 'active' : ''}" data-act="mic" title="${st.micMuted ? 'Activar micrófono' : 'Silenciar micrófono'}" ${busy ? 'disabled' : ''}>${st.micMuted ? ICONS.micOff : ICONS.mic}</button>` : ''}
-            <button class="btn stop" data-act="stop" ${busy ? 'disabled' : ''}>${ICONS.stop}<span>Finalizar</span></button>
+            <button class="btn ghost" data-act="${paused ? 'resume' : 'pause'}" title="${paused ? _w('resume') : _w('pause')}" ${busy ? 'disabled' : ''}>${paused ? ICONS.play : ICONS.pause}</button>
+            ${micAvailable ? `<button class="btn ghost ${st.micMuted ? 'active' : ''}" data-act="mic" title="${st.micMuted ? _w('micUnmute') : _w('micMute')}" ${busy ? 'disabled' : ''}>${st.micMuted ? ICONS.micOff : ICONS.mic}</button>` : ''}
+            <button class="btn stop" data-act="stop" ${busy ? 'disabled' : ''}>${ICONS.stop}<span>${_w('stop')}</span></button>
           </div>
           ${toast}
         </div>`;
     }
     if (v === 'ask') {
-      const why = askInfo && askInfo.reason === 'meet-ended' ? 'La llamada terminó. ' : askInfo && askInfo.reason === 'tab-ended' ? 'La pestaña dejó de sonar. ' : '';
+      const why = askInfo && askInfo.reason === 'meet-ended' ? _w('w_callEnded') : askInfo && askInfo.reason === 'tab-ended' ? _w('w_tabSilent') : '';
       return `
         <div class="card">
           <div class="top" data-drag>
             <span class="grip">${ICONS.grip}</span>
-            <div class="status"><span class="h">Grabación lista</span>${askInfo && askInfo.duration ? `<span class="label">· ${fmt(askInfo.duration)}</span>` : ''}</div>
-            <div class="icons"><button class="ib" data-act="later" title="Cerrar (queda en la biblioteca)">${ICONS.close}</button></div>
+            <div class="status"><span class="h">${_w('w_ready')}</span>${askInfo && askInfo.duration ? `<span class="label">· ${fmt(askInfo.duration)}</span>` : ''}</div>
+            <div class="icons"><button class="ib" data-act="later" title="${_w('w_closeKeep')}">${ICONS.close}</button></div>
           </div>
-          <div class="sub" style="margin-top:6px">${why}¿En qué formato la quieres?</div>
+          <div class="sub" style="margin-top:6px">${why}${_w('w_whichFormat')}</div>
           <div class="row">
-            <button class="btn choice" data-act="fmt" data-fmt="mp3"><b>MP3</b><small>Ligero</small></button>
-            <button class="btn choice" data-act="fmt" data-fmt="wav"><b>WAV</b><small>Sin pérdida</small></button>
+            <button class="btn choice" data-act="fmt" data-fmt="mp3"><b>MP3</b><small>${_w('w_light')}</small></button>
+            <button class="btn choice" data-act="fmt" data-fmt="wav"><b>WAV</b><small>${_w('w_lossless')}</small></button>
           </div>
           <div class="foot">
-            <label class="chk"><input type="checkbox" data-remember> Recordar</label>
-            <button class="link" data-act="library">Ver biblioteca</button>
+            <label class="chk"><input type="checkbox" data-remember> ${_w('w_remember')}</label>
+            <button class="link" data-act="library">${_w('w_viewLibrary')}</button>
           </div>
         </div>`;
     }
@@ -257,7 +258,7 @@
       const f = ((st.exporting && st.exporting.format) || pendingFormat || '').toUpperCase();
       return `
         <div class="card">
-          <div class="top" data-drag><span class="grip">${ICONS.grip}</span><div class="status"><span class="h">Generando ${f}…</span></div><span class="label" data-pct>0%</span></div>
+          <div class="top" data-drag><span class="grip">${ICONS.grip}</span><div class="status"><span class="h">${_w('w_generating', f)}</span></div><span class="label" data-pct>0%</span></div>
           <div class="progress"><div data-bar></div></div>
         </div>`;
     }
@@ -267,21 +268,21 @@
           <div class="top" data-drag>
             <span class="ok">${ICONS.check}</span>
             <div class="status" style="flex-direction:column;align-items:flex-start;gap:2px">
-              <span class="h">Descargado</span>
+              <span class="h">${_w('w_downloaded')}</span>
               <span class="label" style="max-width:170px;overflow:hidden;text-overflow:ellipsis" title="${esc(doneInfo && doneInfo.filename)}">${esc(doneInfo && doneInfo.filename)}</span>
             </div>
-            <div class="icons"><button class="ib" data-act="close" title="Cerrar">${ICONS.close}</button></div>
+            <div class="icons"><button class="ib" data-act="close" title="${_w('close')}">${ICONS.close}</button></div>
           </div>
-          <div class="foot"><button class="link" data-act="prompt">✨ Prompt para IA</button><button class="link" data-act="downloads">Mostrar en carpeta</button></div>
+          <div class="foot"><button class="link" data-act="prompt">${_w('w_aiPrompt')}</button><button class="link" data-act="downloads">${_w('w_showInFolder')}</button></div>
         </div>`;
     }
     if (v === 'error') {
       return `
         <div class="card">
-          <div class="top" data-drag><span class="grip">${ICONS.grip}</span><div class="status"><span class="h err">Algo falló</span></div>
-          <div class="icons"><button class="ib" data-act="close" title="Cerrar">${ICONS.close}</button></div></div>
+          <div class="top" data-drag><span class="grip">${ICONS.grip}</span><div class="status"><span class="h err">${_w('w_failed')}</span></div>
+          <div class="icons"><button class="ib" data-act="close" title="${_w('close')}">${ICONS.close}</button></div></div>
           <div class="sub" style="margin-top:6px">${esc(errorText)}</div>
-          <div class="foot"><button class="link" data-act="library">Abrir biblioteca para reintentar</button></div>
+          <div class="foot"><button class="link" data-act="library">${_w('w_retryLibrary')}</button></div>
         </div>`;
     }
     return '';
@@ -425,13 +426,13 @@
     try {
       pipWin = await window.documentPictureInPicture.requestWindow({ width: 300, height: 190 });
     } catch (err) {
-      showToast('No se pudo abrir la ventana flotante: ' + err.message);
+      showToast(_w('w_pipFailed', err.message));
       return;
     }
     const s = pipWin.document.createElement('style');
     s.textContent = CSS.replace(':host { all: initial; }', '') + ' html,body{margin:0;background:#101016;overflow:hidden;}';
     pipWin.document.head.append(s);
-    pipWin.document.title = 'Grabadora';
+    pipWin.document.title = _w('appShortName');
     root.classList.add('in-pip');
     pipWin.document.body.append(root);
     host.style.display = 'none';
@@ -529,7 +530,7 @@
     }
     if (meet && !captionsHinted && st.status === 'recording' && meet.at && !meet.captions && elapsedSec() > 20) {
       captionsHinted = true;
-      showToast('Tip: activa los subtítulos (CC) de Meet para guardar quién dijo qué con su nombre.');
+      showToast(_w('w_captionsTip'));
     }
   }, 500);
 

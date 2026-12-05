@@ -1,5 +1,5 @@
 /* Service worker: orquesta la grabación. El audio vive en el offscreen document. */
-importScripts('lib/common.js');
+importScripts('lib/i18n.js', 'lib/common.js');
 
 const OFFSCREEN_URL = 'offscreen.html';
 const IDLE = { status: 'idle' };
@@ -83,7 +83,10 @@ async function closeOffscreenIfIdle() {
 }
 
 function toOffscreen(msg) {
-  return chrome.runtime.sendMessage(Object.assign({ target: 'offscreen' }, msg));
+  // El offscreen no tiene chrome.i18n: le mandamos los textos que puede necesitar.
+  const texts = {};
+  for (const k of ['recFallback', 'err_encoder', 'err_recNotFound', 'err_busyOffscreen', 'err_txAborted', 'err_noSession']) texts[k] = _t(k);
+  return chrome.runtime.sendMessage(Object.assign({ target: 'offscreen', texts }, msg));
 }
 
 // ---------- widget ----------
@@ -106,7 +109,7 @@ function titleFor(tab) {
   const url = tab.url || '';
   const m = url.match(/meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i);
   if (m) return `Meet ${m[1]}`;
-  return (tab.title || 'Grabación').replace(/^Meet\s*[-–]\s*/i, 'Meet ');
+  return (tab.title || _t('recFallback')).replace(/^Meet\s*[-–]\s*/i, 'Meet ');
 }
 
 // ---------- acciones ----------
@@ -116,15 +119,15 @@ async function startRecording(tab) {
     // Estado huérfano (p. ej. el offscreen se cerró inesperadamente): lo limpiamos
     st = await setState({ ...IDLE });
   }
-  if (st.status !== 'idle') return { ok: false, error: 'Ya hay una grabación en curso.' };
-  if (!tab || tab.id == null) return { ok: false, error: 'No se encontró la pestaña.' };
-  if (isRestrictedUrl(tab.url)) return { ok: false, error: 'Chrome no permite grabar esta página. Abre la pestaña de tu llamada.' };
+  if (st.status !== 'idle') return { ok: false, error: _t('err_busy') };
+  if (!tab || tab.id == null) return { ok: false, error: _t('err_noTab') };
+  if (isRestrictedUrl(tab.url)) return { ok: false, error: _t('err_restricted') };
 
   let streamId;
   try {
     streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
   } catch (e) {
-    return { ok: false, error: 'No se pudo capturar la pestaña: ' + e.message + '. Abre el popup desde la pestaña de la llamada e inténtalo de nuevo.' };
+    return { ok: false, error: _t('err_capture', e.message) };
   }
 
   const settings = await getSettings();
@@ -141,7 +144,7 @@ async function startRecording(tab) {
   if (!res || !res.ok) {
     await setState({ ...IDLE });
     await closeOffscreenIfIdle();
-    return { ok: false, error: (res && res.error) || 'Error al iniciar la grabación.' };
+    return { ok: false, error: (res && res.error) || _t('err_start') };
   }
 
   const state = await setState({
@@ -167,7 +170,7 @@ async function startRecording(tab) {
 
   if (settings.includeMic && !res.micOk) {
     // Grabando solo la pestaña: avisamos y abrimos la página para conceder el micrófono
-    toTab(tab.id, { type: 'TOAST', text: 'Grabando sin micrófono: falta el permiso. Concédelo en la pestaña que se abrió.' });
+    toTab(tab.id, { type: 'TOAST', text: _t('toast_noMic') });
     if (res.micError === 'NotAllowedError') chrome.tabs.create({ url: 'onboarding.html?from=rec', active: false });
   }
   return { ok: true, state };
@@ -175,7 +178,7 @@ async function startRecording(tab) {
 
 async function stopRecording(reason = 'user') {
   const st = await getState();
-  if (st.status !== 'recording' && st.status !== 'paused') return { ok: false, error: 'No hay grabación activa.' };
+  if (st.status !== 'recording' && st.status !== 'paused') return { ok: false, error: _t('err_noActive') };
   await patchState({ status: 'stopping', stopReason: reason });
   try {
     await toOffscreen({ type: 'stop', reason });
@@ -218,7 +221,7 @@ async function exportRecording(recId, format) {
   try {
     await ensureOffscreen();
     const res = await toOffscreen({ type: 'export', recId, format, kbps: settings.mp3Kbps });
-    if (!res || !res.ok) throw new Error((res && res.error) || 'No se pudo generar el archivo');
+    if (!res || !res.ok) throw new Error((res && res.error) || _t('err_fileFailed'));
     const folder = (settings.folder || '').replace(/[\\:*?"<>|]/g, '').replace(/^\/+|\/+$/g, '').trim();
     const filename = `${folder ? folder + '/' : ''}${res.baseName}.${format}`;
     const downloadId = await chrome.downloads.download({
@@ -274,7 +277,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       case 'MIC': return setMicMuted(!!msg.muted);
       case 'EXPORT': {
         const st = await getState();
-        if (st.exporting) return { ok: false, error: 'Ya se está exportando un archivo.' };
+        if (st.exporting) return { ok: false, error: _t('err_exportBusy') };
         await patchState({ pendingAsk: null });
         exportRecording(msg.recId, msg.format);
         return { ok: true };

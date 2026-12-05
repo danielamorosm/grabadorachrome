@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-i18n-title="appName">
 <head>
   <meta charset="utf-8">
-  <title>Grabadora de Llamadas</title>
+  <title>Call Recorder</title>
   <link rel="stylesheet" href="lib/ui.css">
   <link rel="stylesheet" href="popup.css">
 </head>
@@ -10,20 +10,20 @@
   <header class="head">
     <div class="brand">
       <img src="icons/icon32.png" alt="" width="22" height="22">
-      <span>Grabadora</span>
+      <span data-i18n="brand"></span>
     </div>
-    <button class="btn sm" id="libraryBtn" title="Abrir la biblioteca de grabaciones">
+    <button class="btn sm" id="libraryBtn" data-i18n-title="popup_libraryTitle">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      <span>Ver grabaciones</span>
+      <span data-i18n="popup_library"></span>
     </button>
   </header>
 
   <div class="donatebar">
-    <span class="dtext">☕ Invítame un café</span>
-    <select id="donateAmount" aria-label="Monto de la donación">
+    <span class="dtext" data-i18n="donate_text"></span>
+    <select id="donateAmount" data-i18n-aria-label="donate_amountAria">
       <option value="3">$3</option><option value="5" selected>$5</option><option value="10">$10</option><option value="20">$20</option>
     </select>
-    <a class="dbtn" id="donateBtn" href="https://www.paypal.com/paypalme/soydanielamoros/5USD" target="_blank" rel="noopener noreferrer">Donar</a>
+    <a class="dbtn" id="donateBtn" href="https://www.paypal.com/paypalme/soydanielamoros/5USD" target="_blank" rel="noopener noreferrer" data-i18n="donate_btn"></a>
   </div>
 
   <!-- Vista: sin grabar -->
@@ -35,42 +35,42 @@
         <div class="tabhost" id="tabHost"></div>
       </div>
     </div>
-    <p class="warn hidden" id="restricted">Chrome no permite grabar esta página. Abre la pestaña de tu llamada y vuelve a abrir este menú.</p>
+    <p class="warn hidden" id="restricted" data-i18n="popup_restricted"></p>
 
     <button class="btn primary big" id="recordBtn">
       <span class="recdot"></span>
-      <span>Grabar esta pestaña</span>
+      <span data-i18n="popup_record"></span>
     </button>
-    <p class="hint">Atajo: <span class="kbd" id="shortcut">Alt+Shift+R</span> · puedes cerrar este menú, la grabación sigue.</p>
+    <p class="hint" data-i18n-html="popup_shortcutHint"></p>
     <p class="error hidden" id="errorMsg"></p>
   </section>
 
   <!-- Vista: grabando -->
   <section id="recView" class="hidden">
     <div class="live">
-      <div class="liveTop"><span class="dot" id="liveDot"></span><span id="liveLabel">Grabando</span></div>
+      <div class="liveTop"><span class="dot" id="liveDot"></span><span id="liveLabel" data-i18n="st_recording"></span></div>
       <div class="timer" id="timer">00:00</div>
       <div class="livetitle" id="liveTitle"></div>
       <div class="meters">
         <div class="meter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><div class="bar"><div id="lvlTab"></div></div></div>
         <div class="meter" id="micMeter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><div class="bar"><div id="lvlMic"></div></div></div>
       </div>
-      <p class="warn hidden" id="micWarn">Grabando sin micrófono. <button class="linkbtn" id="grantMic2">Conceder permiso</button></p>
+      <p class="warn hidden" id="micWarn"><span data-i18n="popup_noMic"></span> <button class="linkbtn" id="grantMic2" data-i18n="popup_grantMic2"></button></p>
     </div>
     <div class="liveActions">
-      <button class="btn icon" id="pauseBtn" title="Pausar" aria-label="Pausar"></button>
-      <button class="btn icon" id="micBtn" title="Silenciar micrófono" aria-label="Silenciar micrófono"></button>
+      <button class="btn icon" id="pauseBtn" data-i18n-title="pause" data-i18n-aria-label="pause"></button>
+      <button class="btn icon" id="micBtn" data-i18n-title="micMute" data-i18n-aria-label="micMute"></button>
       <button class="btn primary grow" id="stopBtn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>Finalizar
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg><span data-i18n="stop"></span>
       </button>
     </div>
-    <button class="btn outline sm wide" id="focusBtn">Ir a la pestaña de la llamada</button>
+    <button class="btn outline sm wide" id="focusBtn" data-i18n="popup_focus"></button>
   </section>
 
   <!-- Vista: exportando -->
   <section id="exportView" class="hidden">
     <div class="live">
-      <div class="liveTop"><span id="exportLabel">Generando archivo…</span></div>
+      <div class="liveTop"><span id="exportLabel" data-i18n="popup_exporting"></span></div>
       <div class="bar big"><div id="exportBar" style="background:linear-gradient(90deg,#818cf8,#a78bfa)"></div></div>
     </div>
   </section>
@@ -78,59 +78,60 @@
   <!-- Ajustes -->
   <section class="settings">
     <div class="srow">
-      <div><div class="sl">Ventana flotante</div><div class="sd">Discreta = solo un punto</div></div>
+      <div><div class="sl" data-i18n="set_widget"></div><div class="sd" data-i18n="set_widgetDesc"></div></div>
       <div class="seg" data-setting="widgetMode">
-        <button data-v="full">Completa</button><button data-v="mini">Mini</button><button data-v="hidden">Oculta</button>
+        <button data-v="full" data-i18n="set_widgetFull"></button><button data-v="mini" data-i18n="set_widgetMini"></button><button data-v="hidden" data-i18n="set_widgetHidden"></button>
       </div>
     </div>
 
     <div class="srow idle-only">
-      <div><div class="sl">Micrófono</div><div class="sd" id="micStatus">Tu voz se mezcla con la llamada</div></div>
+      <div><div class="sl" data-i18n="mic"></div><div class="sd" id="micStatus" data-i18n="set_micOn"></div></div>
       <label class="switch"><input type="checkbox" id="includeMic"><span></span></label>
     </div>
     <div class="srow sub idle-only" id="micDeviceRow">
-      <select id="micDevice" aria-label="Micrófono"></select>
-      <button class="btn sm accent hidden" id="grantMic">Dar permiso</button>
+      <select id="micDevice" data-i18n-aria-label="mic"></select>
+      <button class="btn sm accent hidden" id="grantMic" data-i18n="set_grantMic"></button>
     </div>
 
     <div class="srow idle-only">
-      <div><div class="sl">Calidad</div><div class="sd" id="qualityDesc"></div></div>
-      <div class="seg" data-setting="quality"><button data-v="voice">Voz</button><button data-v="high">Alta</button></div>
+      <div><div class="sl" data-i18n="set_quality"></div><div class="sd" id="qualityDesc"></div></div>
+      <div class="seg" data-setting="quality"><button data-v="voice" data-i18n="set_qVoice"></button><button data-v="high" data-i18n="set_qHigh"></button></div>
     </div>
 
     <div class="srow">
-      <div><div class="sl">Formato al terminar</div></div>
-      <div class="seg" data-setting="format"><button data-v="ask">Preguntar</button><button data-v="mp3">MP3</button><button data-v="wav">WAV</button></div>
+      <div><div class="sl" data-i18n="set_format"></div></div>
+      <div class="seg" data-setting="format"><button data-v="ask" data-i18n="set_fmtAsk"></button><button data-v="mp3">MP3</button><button data-v="wav">WAV</button></div>
     </div>
 
     <div class="srow">
-      <div><div class="sl">Finalizar al colgar en Meet</div><div class="sd">Detecta el fin de la llamada</div></div>
+      <div><div class="sl" data-i18n="set_autoStop"></div><div class="sd" data-i18n="set_autoStopDesc"></div></div>
       <label class="switch"><input type="checkbox" id="autoStopMeet"><span></span></label>
     </div>
 
     <details class="more">
-      <summary>Más opciones</summary>
+      <summary data-i18n="set_more"></summary>
       <div class="srow">
-        <div class="sl">Calidad MP3</div>
+        <div class="sl" data-i18n="set_mp3"></div>
         <select id="mp3Kbps"><option value="48">48 kbps</option><option value="64">64 kbps</option><option value="96">96 kbps</option><option value="128">128 kbps</option><option value="192">192 kbps</option></select>
       </div>
       <div class="srow">
-        <div class="sl">Carpeta en Descargas</div>
-        <input class="text" id="folder" placeholder="Grabaciones" maxlength="60">
+        <div class="sl" data-i18n="set_folder"></div>
+        <input class="text" id="folder" data-i18n-placeholder="defaultFolder" maxlength="60">
       </div>
       <div class="srow">
-        <div class="sl">Preguntar dónde guardar</div>
+        <div class="sl" data-i18n="set_saveAs"></div>
         <label class="switch"><input type="checkbox" id="saveAs"><span></span></label>
       </div>
       <div class="srow">
-        <button class="linkbtn" id="shortcutsLink">Cambiar atajo de teclado</button>
-        <button class="linkbtn" id="onboardingLink">Probar micrófono</button>
+        <button class="linkbtn" id="shortcutsLink" data-i18n="set_shortcuts"></button>
+        <button class="linkbtn" id="onboardingLink" data-i18n="set_testMic"></button>
       </div>
     </details>
   </section>
 
-  <footer class="credit">Hecho por <a href="https://danielamoros.com/" target="_blank" rel="noopener">Daniel Amorós</a> · <a href="https://danielamoros.com/" target="_blank" rel="noopener">Más info</a></footer>
+  <footer class="credit" data-i18n-html="footer"></footer>
 
+  <script src="lib/i18n.js"></script>
   <script src="lib/common.js"></script>
   <script src="popup.js"></script>
 </body>

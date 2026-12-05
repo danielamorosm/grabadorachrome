@@ -47,11 +47,11 @@ async function fillDevices() {
   const settings = await getSettings();
   const sel = $('device');
   const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
-  sel.innerHTML = '<option value="default">Predeterminado del sistema</option>';
+  sel.innerHTML = `<option value="default">${_t('micDefault')}</option>`;
   devices.filter((d) => d.deviceId !== 'default' && d.deviceId !== 'communications').forEach((d) => {
     const o = document.createElement('option');
     o.value = d.deviceId;
-    o.textContent = d.label || 'Micrófono';
+    o.textContent = d.label || _t('mic');
     sel.append(o);
   });
   sel.value = [...sel.options].some((o) => o.value === settings.micDeviceId) ? settings.micDeviceId : 'default';
@@ -65,14 +65,14 @@ async function grant() {
     $('grant').classList.add('hidden');
     $('n1').textContent = '✓';
     $('n1').classList.add('ok');
-    setStatus('Micrófono listo. Habla y verás moverse la barra.', 'ok');
+    setStatus(_t('onb_micReady'), 'ok');
   } catch (e) {
     if (e.name === 'NotAllowedError') {
-      setStatus('Permiso bloqueado. Haz clic en el ícono de candado/ajustes a la izquierda de la barra de direcciones, permite el micrófono y recarga esta página.', 'bad');
+      setStatus(_t('onb_blocked'), 'bad');
     } else if (e.name === 'NotFoundError') {
-      setStatus('No se encontró ningún micrófono conectado.', 'bad');
+      setStatus(_t('onb_noMic'), 'bad');
     } else {
-      setStatus('No se pudo acceder al micrófono: ' + e.message, 'bad');
+      setStatus(_t('onb_micError', e.message), 'bad');
     }
   }
 }

@@ -1,0 +1,1019 @@
+{
+  "ai_analWith": {
+    "message": "Resumir el texto con"
+  },
+  "ai_audioFail": {
+    "message": "No se pudo cargar el audio: "
+  },
+  "ai_btnRegenS": {
+    "message": "↻ Regenerar resumen"
+  },
+  "ai_btnRegenT": {
+    "message": "↻ Regenerar transcripción"
+  },
+  "ai_btnSpeakers": {
+    "message": "✨ Separar hablantes"
+  },
+  "ai_btnSummary": {
+    "message": "✨ Generar resumen"
+  },
+  "ai_btnTranscribe": {
+    "message": "✨ Transcribir"
+  },
+  "ai_cancelled": {
+    "message": "Cancelado."
+  },
+  "ai_consentChk": {
+    "message": "<input type=\"checkbox\" id=\"aiConsent\"> Entiendo que el audio y el texto de esta llamada se envían al proveedor que elegí, con mi clave y a mi costo."
+  },
+  "ai_consentErr": {
+    "message": "Marca la casilla para confirmar que el audio se enviará al proveedor."
+  },
+  "ai_contextPh": {
+    "message": "Ej. Seguimiento con cliente"
+  },
+  "ai_extraHead": {
+    "message": "Comentarios solo para esta vez"
+  },
+  "ai_extraPh": {
+    "message": "Ej. Enfócate en precios y fechas · El otro participante se llama Dani · Términos: MOFU, BOFU, CSFacturación"
+  },
+  "ai_extraPhS": {
+    "message": "Ej. Enfócate en precios y fechas · Hazlo más corto · Agrega una tabla de pendientes"
+  },
+  "ai_extraPhT": {
+    "message": "Ej. El otro participante se llama Dani · Términos: MOFU, BOFU, CSFacturación · Hablamos en español e inglés"
+  },
+  "ai_h": {
+    "message": "Transcribir con IA"
+  },
+  "ai_instrAria": {
+    "message": "Instrucciones del resumen"
+  },
+  "ai_instrHead": {
+    "message": "Qué le pido (se guarda para este tipo de resumen)"
+  },
+  "ai_instrReset": {
+    "message": "Restaurar original"
+  },
+  "ai_instrSummary": {
+    "message": "✏️ Instrucciones para la IA <span class=\"aihint\">(opcional)</span>"
+  },
+  "ai_listen": {
+    "message": "▶ Escuchar la llamada"
+  },
+  "ai_listenFrom": {
+    "message": "Escuchar desde aquí"
+  },
+  "ai_mode1": {
+    "message": "<b>Solo transcripción</b><small>El texto de la llamada, guardado y descargable en Markdown.</small>"
+  },
+  "ai_mode2": {
+    "message": "<b>Transcripción + resumen con IA</b><small>Además, un resumen, pendientes o minuta. Se guarda aparte.</small>"
+  },
+  "ai_modesAria": {
+    "message": "Qué quieres obtener"
+  },
+  "ai_needKey": {
+    "message": "Configura una clave de Gemini o ChatGPT para transcribir."
+  },
+  "ai_needPin": {
+    "message": "Se necesita el PIN para usar tus claves."
+  },
+  "ai_noKeys": {
+    "message": "Aún no tienes claves de API. Pulsa <b>Configurar claves</b> y pega la de Gemini o ChatGPT (para transcribir)."
+  },
+  "ai_note": {
+    "message": "Mantén esta pestaña abierta mientras trabaja la IA."
+  },
+  "ai_noteRegen": {
+    "message": "Regenerarla vuelve a enviar el audio y se cobra otra vez; puedes añadir comentarios en Instrucciones."
+  },
+  "ai_noteSum": {
+    "message": "Resumirla no vuelve a cobrar el audio salvo que marques “Volver a transcribir”."
+  },
+  "ai_noteSummary": {
+    "message": "Resumen hecho con $1 el $2. Pulsa Generar para rehacerlo."
+  },
+  "ai_noteTrans": {
+    "message": "Transcripción guardada ($1, $2)."
+  },
+  "ai_openKeys": {
+    "message": "Configurar claves"
+  },
+  "ai_playHint": {
+    "message": "Toca una marca de tiempo para escuchar ese momento."
+  },
+  "ai_preparingPct": {
+    "message": "Preparando audio $1%"
+  },
+  "ai_purpose": {
+    "message": "¿Qué resumen quieres?"
+  },
+  "ai_recChanged": {
+    "message": "cambió la grabación"
+  },
+  "ai_redoChk": {
+    "message": "<input type=\"checkbox\" id=\"aiRedo\"> Volver a transcribir (ya hay una transcripción guardada; reusarla no cuesta nada)"
+  },
+  "ai_run": {
+    "message": "✨ Generar"
+  },
+  "ai_save": {
+    "message": "Descargar .md"
+  },
+  "ai_saveSummary": {
+    "message": "Descargar resumen .md"
+  },
+  "ai_saveTranscript": {
+    "message": "Descargar transcripción .md"
+  },
+  "ai_savedTransOpt": {
+    "message": "(se usa la transcripción guardada)"
+  },
+  "ai_speakersChk": {
+    "message": "<input type=\"checkbox\" id=\"aiSpeakers\"> Separar por hablante con IA (ChatGPT transcribe sin nombres; esto usa una consulta más)"
+  },
+  "ai_transWith": {
+    "message": "Transcribir el audio con"
+  },
+  "appDescription": {
+    "message": "Graba el audio de tus videollamadas (pestaña + micrófono) en segundo plano y descárgalo en MP3 o WAV."
+  },
+  "appName": {
+    "message": "Grabadora de Llamadas"
+  },
+  "appShortName": {
+    "message": "Grabadora"
+  },
+  "ask_h": {
+    "message": "Tu grabación está lista"
+  },
+  "ask_later": {
+    "message": "Más tarde"
+  },
+  "ask_mp3": {
+    "message": "Ligero · ideal para compartir"
+  },
+  "ask_remember": {
+    "message": "<input type=\"checkbox\" id=\"remember\"> Recordar mi elección"
+  },
+  "ask_text": {
+    "message": "¿En qué formato la quieres descargar?"
+  },
+  "ask_wav": {
+    "message": "Sin pérdida · más pesado"
+  },
+  "brand": {
+    "message": "Grabadora"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "cmdToggle": {
+    "message": "Iniciar / finalizar la grabación de la pestaña actual"
+  },
+  "copied": {
+    "message": "¡Copiado!"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "defaultFolder": {
+    "message": "Grabaciones"
+  },
+  "donate_amountAria": {
+    "message": "Monto de la donación"
+  },
+  "donate_btn": {
+    "message": "Donar"
+  },
+  "donate_text": {
+    "message": "☕ Invítame un café"
+  },
+  "e_badKey": {
+    "message": "la clave no es válida o no tiene permiso"
+  },
+  "e_claudeRefusal": {
+    "message": "Claude rechazó la petición por sus filtros de seguridad."
+  },
+  "e_claudeResp": {
+    "message": "error en la respuesta"
+  },
+  "e_cutMarker": {
+    "message": "[Respuesta cortada por longitud]"
+  },
+  "e_gemBlocked": {
+    "message": "Gemini rechazó la petición ($1)"
+  },
+  "e_gemFailed": {
+    "message": "Gemini no pudo procesar el audio"
+  },
+  "e_gemUploadUrl": {
+    "message": "Gemini no devolvió la dirección de subida"
+  },
+  "e_noText": {
+    "message": "$1 no devolvió texto"
+  },
+  "e_notFound": {
+    "message": "modelo o recurso no encontrado (revisa el nombre del modelo)"
+  },
+  "e_quota": {
+    "message": "límite de uso alcanzado o cuenta sin saldo"
+  },
+  "e_status": {
+    "message": "error $1"
+  },
+  "e_tooBig": {
+    "message": "el archivo es demasiado grande"
+  },
+  "egName": {
+    "message": "Ej. Juan"
+  },
+  "err_busy": {
+    "message": "Ya hay una grabación en curso."
+  },
+  "err_busyOffscreen": {
+    "message": "Ya hay una grabación en curso"
+  },
+  "err_capture": {
+    "message": "No se pudo capturar la pestaña: $1. Abre el popup desde la pestaña de la llamada e inténtalo de nuevo."
+  },
+  "err_encoder": {
+    "message": "Error en el codificador"
+  },
+  "err_exportBusy": {
+    "message": "Ya se está exportando un archivo."
+  },
+  "err_fileFailed": {
+    "message": "No se pudo generar el archivo"
+  },
+  "err_noActive": {
+    "message": "No hay grabación activa."
+  },
+  "err_noSession": {
+    "message": "No hay grabación"
+  },
+  "err_noTab": {
+    "message": "No se encontró la pestaña."
+  },
+  "err_recNotFound": {
+    "message": "No se encontró la grabación"
+  },
+  "err_restricted": {
+    "message": "Chrome no permite grabar esta página. Abre la pestaña de tu llamada."
+  },
+  "err_start": {
+    "message": "Error al iniciar la grabación."
+  },
+  "err_startFailed": {
+    "message": "No se pudo iniciar la grabación."
+  },
+  "err_txAborted": {
+    "message": "Transacción abortada"
+  },
+  "exportingFmt": {
+    "message": "Generando $1… $2%"
+  },
+  "footer": {
+    "message": "Hecho por <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">Daniel Amorós</a> · <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">Más info</a>"
+  },
+  "k_analysisOnly": {
+    "message": "solo análisis"
+  },
+  "k_del": {
+    "message": "Borrar"
+  },
+  "k_delConfirm": {
+    "message": "¿Borrar?"
+  },
+  "k_getKey": {
+    "message": "Obtener clave →"
+  },
+  "k_keyAria": {
+    "message": "Clave de $1"
+  },
+  "k_modelAria": {
+    "message": "Modelo de $1"
+  },
+  "k_modelTitle": {
+    "message": "Modelo para analizar"
+  },
+  "k_modelsSaved": {
+    "message": "✓ Modelos guardados."
+  },
+  "k_noKey": {
+    "message": "Sin clave"
+  },
+  "k_okModel": {
+    "message": "✓ La clave funciona y el modelo $1 está disponible."
+  },
+  "k_okNoModel": {
+    "message": "✓ La clave funciona, pero tu cuenta no tiene el modelo \"$1\". Elige uno de la lista en el campo de modelo."
+  },
+  "k_p": {
+    "message": "Usa tu propia clave de API. Para transcribir necesitas Gemini o ChatGPT; Claude solo analiza el texto (no acepta audio)."
+  },
+  "k_pastePh": {
+    "message": "Pega tu clave ($1)"
+  },
+  "k_pinHint": {
+    "message": "Con PIN, la extensión te lo pedirá una vez cada vez que abras la Biblioteca para usar la IA. Usa 6 o más caracteres, mejor con letras y números. Si lo olvidas, borra las claves y vuelve a ponerlas."
+  },
+  "k_save": {
+    "message": "Guardar claves"
+  },
+  "k_savedPh": {
+    "message": "Guardada ($1) · pega otra para reemplazarla"
+  },
+  "k_savedSt": {
+    "message": "🔒 Clave cifrada guardada ($1)"
+  },
+  "k_saved_one": {
+    "message": "✓ $1 clave guardada y cifrada."
+  },
+  "k_saved_other": {
+    "message": "✓ $1 claves guardadas y cifradas."
+  },
+  "k_sec": {
+    "message": "🔒 Tus claves se guardan <b>cifradas con AES-256</b> y solo se pueden descifrar en este navegador. Si alguien copia los datos guardados, no puede usarlas. Con un <b>PIN</b> quedan protegidas aunque copien todo tu perfil de Chrome. Las claves solo se envían al proveedor correspondiente."
+  },
+  "k_tModel": {
+    "message": "Modelo para transcribir"
+  },
+  "k_tModelAria": {
+    "message": "Modelo de transcripción"
+  },
+  "k_test": {
+    "message": "Probar"
+  },
+  "k_testing": {
+    "message": "Probando…"
+  },
+  "k_tip": {
+    "message": "Consejo: pon un límite de gasto mensual en la cuenta de cada proveedor."
+  },
+  "md_context": {
+    "message": "Contexto"
+  },
+  "md_date": {
+    "message": "Fecha"
+  },
+  "md_duration": {
+    "message": "Duración"
+  },
+  "md_madeWith": {
+    "message": "Hecho con"
+  },
+  "md_on": {
+    "message": " el "
+  },
+  "md_participants": {
+    "message": "Participantes"
+  },
+  "mic": {
+    "message": "Micrófono"
+  },
+  "micDefault": {
+    "message": "Predeterminado del sistema"
+  },
+  "micMute": {
+    "message": "Silenciar micrófono"
+  },
+  "micUnmute": {
+    "message": "Activar micrófono"
+  },
+  "onb_blocked": {
+    "message": "Permiso bloqueado. Haz clic en el ícono de candado/ajustes a la izquierda de la barra de direcciones, permite el micrófono y recarga esta página."
+  },
+  "onb_grant": {
+    "message": "Permitir micrófono"
+  },
+  "onb_h1": {
+    "message": "Listo para grabar tus llamadas"
+  },
+  "onb_lead": {
+    "message": "Graba el audio de la pestaña y tu micrófono en segundo plano. Puedes cerrar el menú de la extensión y seguir grabando."
+  },
+  "onb_li1": {
+    "message": "En la pestaña de la llamada, abre la extensión y pulsa <b>Grabar esta pestaña</b> (o <span class=\"kbd\" id=\"sc\">Alt+Shift+R</span>)."
+  },
+  "onb_li2": {
+    "message": "Aparece una ventanita flotante: arrástrala, minimízala a un punto, ocúltala o <b>sácala</b> para que quede siempre al frente."
+  },
+  "onb_li3": {
+    "message": "Pulsa <b>Finalizar</b>, o deja que se detenga sola al colgar en Google Meet."
+  },
+  "onb_li4": {
+    "message": "Elige <b>MP3</b> o <b>WAV</b> y se descarga en tu carpeta de Descargas › Grabaciones."
+  },
+  "onb_micError": {
+    "message": "No se pudo acceder al micrófono: $1"
+  },
+  "onb_micReady": {
+    "message": "Micrófono listo. Habla y verás moverse la barra."
+  },
+  "onb_noMic": {
+    "message": "No se encontró ningún micrófono conectado."
+  },
+  "onb_s1h": {
+    "message": "Permite el micrófono"
+  },
+  "onb_s1p": {
+    "message": "Chrome te pedirá permiso una sola vez. Así tu voz también queda en la grabación."
+  },
+  "onb_s2h": {
+    "message": "Fija la extensión"
+  },
+  "onb_s2p": {
+    "message": "Haz clic en el ícono de piezas de rompecabezas de la barra de Chrome y fija <b>Grabadora</b> para tenerla a mano."
+  },
+  "onb_s3h": {
+    "message": "Cómo se usa"
+  },
+  "onb_title": {
+    "message": "Configurar Grabadora"
+  },
+  "optContext": {
+    "message": "Contexto opcional"
+  },
+  "pause": {
+    "message": "Pausar"
+  },
+  "pin_box": {
+    "message": "PIN de protección"
+  },
+  "pin_change": {
+    "message": "Cambiar PIN"
+  },
+  "pin_encrypting": {
+    "message": "Cifrando con el nuevo PIN…"
+  },
+  "pin_locked": {
+    "message": "con PIN · bloqueado"
+  },
+  "pin_mismatch": {
+    "message": "✗ Los PIN no coinciden."
+  },
+  "pin_new2Ph": {
+    "message": "Repite el PIN"
+  },
+  "pin_newPh": {
+    "message": "Nuevo PIN"
+  },
+  "pin_none": {
+    "message": "sin PIN"
+  },
+  "pin_remove": {
+    "message": "Quitar PIN"
+  },
+  "pin_removed": {
+    "message": "PIN quitado. Las claves siguen cifradas en este equipo."
+  },
+  "pin_save": {
+    "message": "Guardar PIN"
+  },
+  "pin_saved": {
+    "message": "✓ PIN guardado. Te lo pediremos al usar la IA en cada visita."
+  },
+  "pin_short": {
+    "message": "✗ El PIN debe tener al menos 6 caracteres."
+  },
+  "pin_with": {
+    "message": "con PIN"
+  },
+  "popup_currentTab": {
+    "message": "Pestaña actual"
+  },
+  "popup_exporting": {
+    "message": "Generando archivo…"
+  },
+  "popup_focus": {
+    "message": "Ir a la pestaña de la llamada"
+  },
+  "popup_grantMic2": {
+    "message": "Conceder permiso"
+  },
+  "popup_library": {
+    "message": "Ver grabaciones"
+  },
+  "popup_libraryTitle": {
+    "message": "Abrir la biblioteca de grabaciones"
+  },
+  "popup_noMic": {
+    "message": "Grabando sin micrófono."
+  },
+  "popup_noShortcut": {
+    "message": "sin atajo"
+  },
+  "popup_record": {
+    "message": "Grabar esta pestaña"
+  },
+  "popup_restricted": {
+    "message": "Chrome no permite grabar esta página. Abre la pestaña de tu llamada y vuelve a abrir este menú."
+  },
+  "popup_shortcutHint": {
+    "message": "Atajo: <span class=\"kbd\" id=\"shortcut\">Alt+Shift+R</span> · puedes cerrar este menú, la grabación sigue."
+  },
+  "pp_coaching": {
+    "message": "Recomendaciones para llevar mejor la llamada"
+  },
+  "pp_coachingHint": {
+    "message": "Feedback sobre cómo condujiste la conversación"
+  },
+  "pp_minutes": {
+    "message": "Minuta para correo con acuerdos"
+  },
+  "pp_minutesHint": {
+    "message": "Lista para pegar y enviar"
+  },
+  "pp_summary": {
+    "message": "Resumen general"
+  },
+  "pp_summaryHint": {
+    "message": "Lo más importante en 2 minutos de lectura"
+  },
+  "pp_todo": {
+    "message": "Lista de pendientes (to-do)"
+  },
+  "pp_todoHint": {
+    "message": "Tareas con responsable, fecha y prioridad"
+  },
+  "pp_transcript": {
+    "message": "Solo transcripción con hablantes"
+  },
+  "pp_transcriptHint": {
+    "message": "Texto completo, quién dijo qué"
+  },
+  "pr_captions": {
+    "message": "Incluir subtítulos de Meet"
+  },
+  "pr_contextPh": {
+    "message": "Ej. Seguimiento con cliente del CRM; objetivo: cerrar alcance"
+  },
+  "pr_copy": {
+    "message": "Copiar prompt"
+  },
+  "pr_download": {
+    "message": "Descargar MP3"
+  },
+  "pr_generatedAria": {
+    "message": "Prompt generado"
+  },
+  "pr_h": {
+    "message": "Prompt para tu IA"
+  },
+  "pr_p": {
+    "message": "Sube el MP3 a ChatGPT, Gemini o Claude y pega este prompt. Incluye quién habla y cuándo, según lo que midió la grabadora."
+  },
+  "pr_people": {
+    "message": "Participantes (separados por coma)"
+  },
+  "pr_peoplePh": {
+    "message": "Ej. Ana López, Luis (cliente)"
+  },
+  "pr_purpose": {
+    "message": "¿Para qué lo quieres?"
+  },
+  "pr_transcript": {
+    "message": "<input type=\"checkbox\" id=\"pTranscript\"> Incluir también la transcripción completa en la respuesta"
+  },
+  "pr_txt": {
+    "message": "Subtítulos .txt"
+  },
+  "q_high": {
+    "message": "44.1 kHz · ideal para música"
+  },
+  "q_voice": {
+    "message": "16 kHz · ideal para notas y transcribir"
+  },
+  "r_aiTitleHas": {
+    "message": "Ver, escuchar y regenerar la transcripción"
+  },
+  "r_aiTitleNo": {
+    "message": "Transcribir con tu clave de Gemini o ChatGPT"
+  },
+  "r_askText": {
+    "message": "“$1” · $2. ¿En qué formato la quieres descargar?"
+  },
+  "r_capLines": {
+    "message": "$1 líneas de subtítulos con nombre"
+  },
+  "r_captionsN": {
+    "message": "Incluir subtítulos de Meet ($1 líneas)"
+  },
+  "r_captionsSuffix": {
+    "message": " subtitulos.txt"
+  },
+  "r_confirmDelete": {
+    "message": "¿Eliminar?"
+  },
+  "r_copiedStatus": {
+    "message": "Listo. Abre tu IA, adjunta el MP3 y pega con Ctrl+V."
+  },
+  "r_decoding": {
+    "message": "Decodificando el audio (puede tardar en archivos largos)"
+  },
+  "r_delete": {
+    "message": "Eliminar"
+  },
+  "r_download": {
+    "message": "Descargar"
+  },
+  "r_downloadingMp3": {
+    "message": "Descargando MP3…"
+  },
+  "r_exportFail": {
+    "message": "No se pudo exportar: $1"
+  },
+  "r_genSummary": {
+    "message": "Generar resumen"
+  },
+  "r_listen": {
+    "message": "Escuchar"
+  },
+  "r_liveNow": {
+    "message": "Grabando ahora"
+  },
+  "r_loadFail": {
+    "message": "No se pudo cargar “$1”: $2"
+  },
+  "r_loading": {
+    "message": "Cargando “$1”…"
+  },
+  "r_meetSpeakers": {
+    "message": "Meet identificó hablando a: $1"
+  },
+  "r_mp3": {
+    "message": "Audio MP3 <small>más ligero</small>"
+  },
+  "r_nameAria": {
+    "message": "Nombre de la grabación"
+  },
+  "r_noAudio": {
+    "message": "el archivo no tiene audio."
+  },
+  "r_noSpeakers": {
+    "message": "Esta grabación no tiene datos de quién habla (versión anterior o sin micrófono). La IA distinguirá las voces por sí sola."
+  },
+  "r_pStatus": {
+    "message": "Sube el MP3 a la IA y pega el prompt en el mismo mensaje."
+  },
+  "r_participants_one": {
+    "message": "$1 participante"
+  },
+  "r_participants_other": {
+    "message": "$1 participantes"
+  },
+  "r_playFail": {
+    "message": "No se pudo reproducir: $1"
+  },
+  "r_promptOnly": {
+    "message": "Solo prompt"
+  },
+  "r_promptTitle": {
+    "message": "Copiar un prompt para pegarlo en ChatGPT, Gemini o Claude"
+  },
+  "r_reading": {
+    "message": "Leyendo el archivo"
+  },
+  "r_recovered": {
+    "message": "Recuperada"
+  },
+  "r_recoveredTitle": {
+    "message": "El navegador se cerró durante la grabación; se recuperó lo guardado"
+  },
+  "r_saving": {
+    "message": "Guardando $1 de $2"
+  },
+  "r_sumTitle": {
+    "message": "Resumen, pendientes o minuta a partir de la transcripción (no vuelve a cobrar el audio)"
+  },
+  "r_summarized": {
+    "message": "Resumida"
+  },
+  "r_summarizedTitle": {
+    "message": "Ya tiene resumen guardado"
+  },
+  "r_tmd": {
+    "message": "Transcripción .md"
+  },
+  "r_tooBig": {
+    "message": "el archivo pesa $1; el máximo es $2."
+  },
+  "r_transcribeAI": {
+    "message": "Transcribir con IA"
+  },
+  "r_transcribed": {
+    "message": "Transcrita"
+  },
+  "r_transcribedTitle": {
+    "message": "Ya tiene transcripción guardada"
+  },
+  "r_transcriptSuffix": {
+    "message": " - transcripcion.md"
+  },
+  "r_turns": {
+    "message": "$1 turnos tú/otros · tú ~$2% del tiempo"
+  },
+  "r_unreadable": {
+    "message": "Chrome no pudo leer este archivo. Prueba con MP3, M4A, WAV, OGG, WebM o MP4."
+  },
+  "r_uploaded": {
+    "message": "Cargado"
+  },
+  "r_uploadedFallback": {
+    "message": "Audio cargado"
+  },
+  "r_uploadedTitle": {
+    "message": "Audio cargado desde tu computadora"
+  },
+  "r_usage_one": {
+    "message": "$1 grabación · $2 usados"
+  },
+  "r_usage_other": {
+    "message": "$1 grabaciones · $2 usados"
+  },
+  "r_voice16": {
+    "message": "Voz 16 kHz"
+  },
+  "r_wav": {
+    "message": "Audio WAV <small>sin compresión</small>"
+  },
+  "recFallback": {
+    "message": "Grabación"
+  },
+  "rec_aiKeysTitle": {
+    "message": "Claves de API de Gemini, ChatGPT y Claude"
+  },
+  "rec_donatePaypal": {
+    "message": "Donar con PayPal"
+  },
+  "rec_empty": {
+    "message": "<b>Aún no hay grabaciones</b>Abre la pestaña de tu llamada y pulsa “Grabar esta pestaña” en la extensión.<br>¿Ya tienes un audio? <button class=\"linkbtn\" id=\"uploadEmpty\">Cárgalo aquí</button> o arrástralo a esta página."
+  },
+  "rec_footer": {
+    "message": "Grabadora de Llamadas · Hecho por <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">Daniel Amorós</a> · <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">danielamoros.com</a>"
+  },
+  "rec_setupAI": {
+    "message": "Configurar IA"
+  },
+  "rec_title": {
+    "message": "Mis grabaciones"
+  },
+  "rec_upload": {
+    "message": "Cargar audio"
+  },
+  "rec_uploadTitle": {
+    "message": "Cargar un audio o video que ya tengas para escucharlo, convertirlo o resumirlo con IA"
+  },
+  "resume": {
+    "message": "Reanudar"
+  },
+  "s_gap": {
+    "message": "⚠️ [Sin transcribir de $1 a $2: la IA no entregó este tramo o fue silencio]"
+  },
+  "s_gaps_one": {
+    "message": "⚠️ $1 tramo sin transcribir (ver marcas arriba). Puede ser silencio; si no, marca \"Volver a transcribir\"."
+  },
+  "s_gaps_other": {
+    "message": "⚠️ $1 tramos sin transcribir (ver marcas arriba). Puede ser silencio; si no, marca \"Volver a transcribir\"."
+  },
+  "s_gemini": {
+    "message": "Gemini está transcribiendo$1…"
+  },
+  "s_hint": {
+    "message": "Videollamada de trabajo."
+  },
+  "s_hintPeople": {
+    "message": " Participantes: "
+  },
+  "s_identifying": {
+    "message": "identificando a cada hablante"
+  },
+  "s_incomplete": {
+    "message": "La parte$1 quedó incompleta; se transcribe de nuevo en tramos más cortos…"
+  },
+  "s_openai": {
+    "message": "Transcribiendo con ChatGPT: parte $1 de $2…"
+  },
+  "s_part": {
+    "message": " (parte $1 de $2)"
+  },
+  "s_prep": {
+    "message": "Preparando el audio$1…"
+  },
+  "s_stretch": {
+    "message": " · tramo $1–$2"
+  },
+  "s_summarizing": {
+    "message": "resumiendo la llamada"
+  },
+  "s_upload": {
+    "message": "Subiendo el audio a Gemini$1…"
+  },
+  "s_working": {
+    "message": "$1 está $2…"
+  },
+  "set_autoStop": {
+    "message": "Finalizar al colgar en Meet"
+  },
+  "set_autoStopDesc": {
+    "message": "Detecta el fin de la llamada"
+  },
+  "set_fmtAsk": {
+    "message": "Preguntar"
+  },
+  "set_folder": {
+    "message": "Carpeta en Descargas"
+  },
+  "set_format": {
+    "message": "Formato al terminar"
+  },
+  "set_grantMic": {
+    "message": "Dar permiso"
+  },
+  "set_micMissing": {
+    "message": "Falta dar permiso al micrófono"
+  },
+  "set_micOn": {
+    "message": "Tu voz se mezcla con la llamada"
+  },
+  "set_more": {
+    "message": "Más opciones"
+  },
+  "set_mp3": {
+    "message": "Calidad MP3"
+  },
+  "set_qHigh": {
+    "message": "Alta"
+  },
+  "set_qVoice": {
+    "message": "Voz"
+  },
+  "set_quality": {
+    "message": "Calidad"
+  },
+  "set_saveAs": {
+    "message": "Preguntar dónde guardar"
+  },
+  "set_shortcuts": {
+    "message": "Cambiar atajo de teclado"
+  },
+  "set_testMic": {
+    "message": "Probar micrófono"
+  },
+  "set_widget": {
+    "message": "Ventana flotante"
+  },
+  "set_widgetDesc": {
+    "message": "Discreta = solo un punto"
+  },
+  "set_widgetFull": {
+    "message": "Completa"
+  },
+  "set_widgetHidden": {
+    "message": "Oculta"
+  },
+  "set_widgetMini": {
+    "message": "Mini"
+  },
+  "st_paused": {
+    "message": "En pausa"
+  },
+  "st_recording": {
+    "message": "Grabando"
+  },
+  "st_starting": {
+    "message": "Iniciando…"
+  },
+  "st_stopping": {
+    "message": "Guardando…"
+  },
+  "stop": {
+    "message": "Finalizar"
+  },
+  "tab_summary": {
+    "message": "Resumen"
+  },
+  "tab_transcript": {
+    "message": "Transcripción"
+  },
+  "toast_noMic": {
+    "message": "Grabando sin micrófono: falta el permiso. Concédelo en la pestaña que se abrió."
+  },
+  "u_h": {
+    "message": "Desbloquear claves"
+  },
+  "u_p": {
+    "message": "Escribe tu PIN para usar tus claves de IA."
+  },
+  "u_unlock": {
+    "message": "Desbloquear"
+  },
+  "v_badPinDecrypt": {
+    "message": "No se pudo descifrar la clave con este PIN."
+  },
+  "v_cantDecrypt": {
+    "message": "No se pudo descifrar la clave guardada (¿se borraron los datos del navegador?). Vuelve a ponerla en Configurar IA."
+  },
+  "v_emptyKey": {
+    "message": "La clave está vacía"
+  },
+  "v_noKey": {
+    "message": "No hay clave guardada para este proveedor"
+  },
+  "v_pinShort": {
+    "message": "El PIN debe tener al menos 6 caracteres"
+  },
+  "v_unlockCurrent": {
+    "message": "Desbloquea con tu PIN actual primero"
+  },
+  "v_unlockFirst": {
+    "message": "Desbloquea con tu PIN primero"
+  },
+  "v_wrongPin": {
+    "message": "PIN incorrecto"
+  },
+  "w_aiPrompt": {
+    "message": "✨ Prompt para IA"
+  },
+  "w_backToPage": {
+    "message": "Volver a la página"
+  },
+  "w_callEnded": {
+    "message": "La llamada terminó. "
+  },
+  "w_captionsTip": {
+    "message": "Tip: activa los subtítulos (CC) de Meet para guardar quién dijo qué con su nombre."
+  },
+  "w_closeKeep": {
+    "message": "Cerrar (queda en la biblioteca)"
+  },
+  "w_downloaded": {
+    "message": "Descargado"
+  },
+  "w_failed": {
+    "message": "Algo falló"
+  },
+  "w_generating": {
+    "message": "Generando $1…"
+  },
+  "w_hide": {
+    "message": "Ocultar (modo discreto)"
+  },
+  "w_light": {
+    "message": "Ligero"
+  },
+  "w_lossless": {
+    "message": "Sin pérdida"
+  },
+  "w_micNA": {
+    "message": "Micrófono no disponible"
+  },
+  "w_micOn": {
+    "message": "Micrófono"
+  },
+  "w_miniTitle": {
+    "message": "Grabando · clic para abrir"
+  },
+  "w_minimize": {
+    "message": "Minimizar a un punto"
+  },
+  "w_pipFailed": {
+    "message": "No se pudo abrir la ventana flotante: $1"
+  },
+  "w_pipOut": {
+    "message": "Sacar en ventana flotante (siempre al frente)"
+  },
+  "w_ready": {
+    "message": "Grabación lista"
+  },
+  "w_remember": {
+    "message": "Recordar"
+  },
+  "w_retryLibrary": {
+    "message": "Abrir biblioteca para reintentar"
+  },
+  "w_showInFolder": {
+    "message": "Mostrar en carpeta"
+  },
+  "w_tabAudio": {
+    "message": "Audio de la pestaña"
+  },
+  "w_tabSilent": {
+    "message": "La pestaña dejó de sonar. "
+  },
+  "w_viewLibrary": {
+    "message": "Ver biblioteca"
+  },
+  "w_whichFormat": {
+    "message": "¿En qué formato la quieres?"
+  },
+  "yourName": {
+    "message": "Tu nombre (así te identifica la IA)"
+  }
+}

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-i18n-title="rec_title">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mis grabaciones</title>
+  <title>My recordings</title>
   <link rel="stylesheet" href="lib/ui.css">
   <style>
     body { padding: 32px 16px 64px; background: radial-gradient(80% 40% at 50% 0%, rgba(129,140,248,.08), transparent 70%), var(--bg); min-height: 100vh; }
@@ -146,168 +146,169 @@
 <body>
   <main>
     <header>
-      <div class="logo"><img src="icons/icon48.png" width="34" height="34" alt=""><h1>Mis grabaciones</h1></div>
-      <div class="hright"><div class="usage" id="usage"></div><button class="btn sm" id="uploadBtn" title="Cargar un audio o video que ya tengas para escucharlo, convertirlo o resumirlo con IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Cargar audio</button><input type="file" id="uploadInput" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,.webm,.mp4,.aac,.flac" multiple hidden><button class="btn sm" id="aiKeysBtn" title="Claves de API de Gemini, ChatGPT y Claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14 9l2 2"/></svg>Configurar IA</button><a class="btn sm donate" href="https://www.paypal.com/paypalme/soydanielamoros/5USD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>Donar con PayPal</a></div>
+      <div class="logo"><img src="icons/icon48.png" width="34" height="34" alt=""><h1 data-i18n="rec_title"></h1></div>
+      <div class="hright"><div class="usage" id="usage"></div><button class="btn sm" id="uploadBtn" data-i18n-title="rec_uploadTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span data-i18n="rec_upload"></span></button><input type="file" id="uploadInput" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,.webm,.mp4,.aac,.flac" multiple hidden><button class="btn sm" id="aiKeysBtn" data-i18n-title="rec_aiKeysTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14 9l2 2"/></svg><span data-i18n="rec_setupAI"></span></button><a class="btn sm donate" href="https://www.paypal.com/paypalme/soydanielamoros/5USD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg><span data-i18n="rec_donatePaypal"></span></a></div>
     </header>
     <div class="list" id="list"></div>
-    <div class="empty hidden" id="empty"><b>Aún no hay grabaciones</b>Abre la pestaña de tu llamada y pulsa “Grabar esta pestaña” en la extensión.<br>¿Ya tienes un audio? <button class="linkbtn" id="uploadEmpty">Cárgalo aquí</button> o arrástralo a esta página.</div>
-    <footer class="credit">Grabadora de Llamadas · Hecho por <a href="https://danielamoros.com/" target="_blank" rel="noopener">Daniel Amorós</a> · <a href="https://danielamoros.com/" target="_blank" rel="noopener">danielamoros.com</a></footer>
+    <div class="empty hidden" id="empty" data-i18n-html="rec_empty"></div>
+    <footer class="credit" data-i18n-html="rec_footer"></footer>
   </main>
 
   <dialog id="askDialog">
-    <h2>Tu grabación está lista</h2>
-    <p id="askText">¿En qué formato la quieres descargar?</p>
+    <h2 data-i18n="ask_h"></h2>
+    <p id="askText" data-i18n="ask_text"></p>
     <div class="choices">
-      <button class="choice" data-fmt="mp3"><b>MP3</b><small>Ligero · ideal para compartir</small></button>
-      <button class="choice" data-fmt="wav"><b>WAV</b><small>Sin pérdida · más pesado</small></button>
+      <button class="choice" data-fmt="mp3"><b>MP3</b><small data-i18n="ask_mp3"></small></button>
+      <button class="choice" data-fmt="wav"><b>WAV</b><small data-i18n="ask_wav"></small></button>
     </div>
     <div class="dfoot">
-      <label class="chk"><input type="checkbox" id="remember"> Recordar mi elección</label>
-      <button class="btn sm" id="askLater">Más tarde</button>
+      <label class="chk" data-i18n-html="ask_remember"></label>
+      <button class="btn sm" id="askLater" data-i18n="ask_later"></button>
     </div>
   </dialog>
 
   <dialog id="promptDialog">
-    <h2>Prompt para tu IA</h2>
-    <p>Sube el MP3 a ChatGPT, Gemini o Claude y pega este prompt. Incluye quién habla y cuándo, según lo que midió la grabadora.</p>
+    <h2 data-i18n="pr_h"></h2>
+    <p data-i18n="pr_p"></p>
     <div class="pgrid">
       <label class="field full">
-        <span>¿Para qué lo quieres?</span>
+        <span data-i18n="pr_purpose"></span>
         <select id="pPurpose"></select>
         <div class="phint" id="pHint"></div>
       </label>
       <label class="field">
-        <span>Tu nombre (así te identifica la IA)</span>
-        <input id="pName" placeholder="Ej. Juan" maxlength="60">
+        <span data-i18n="yourName"></span>
+        <input id="pName" data-i18n-placeholder="egName" maxlength="60">
       </label>
       <label class="field">
-        <span>Participantes (separados por coma)</span>
-        <input id="pPeople" placeholder="Ej. Ana López, Luis (cliente)">
+        <span data-i18n="pr_people"></span>
+        <input id="pPeople" data-i18n-placeholder="pr_peoplePh">
       </label>
       <label class="field full">
-        <span>Contexto opcional</span>
-        <input id="pContext" placeholder="Ej. Seguimiento con cliente del CRM; objetivo: cerrar alcance">
+        <span data-i18n="optContext"></span>
+        <input id="pContext" data-i18n-placeholder="pr_contextPh">
       </label>
-      <label class="chk full hidden" id="pCaptionsRow"><input type="checkbox" id="pCaptions" checked> <span id="pCaptionsLabel">Incluir subtítulos de Meet</span></label>
-      <label class="chk full" id="pTranscriptRow"><input type="checkbox" id="pTranscript"> Incluir también la transcripción completa en la respuesta</label>
+      <label class="chk full hidden" id="pCaptionsRow"><input type="checkbox" id="pCaptions" checked> <span id="pCaptionsLabel" data-i18n="pr_captions"></span></label>
+      <label class="chk full" id="pTranscriptRow" data-i18n-html="pr_transcript"></label>
     </div>
     <div class="speakers" id="pSpeakers"></div>
-    <textarea id="promptText" readonly aria-label="Prompt generado"></textarea>
+    <textarea id="promptText" readonly data-i18n-aria-label="pr_generatedAria"></textarea>
     <div class="pfoot">
       <div class="left" id="pStatus"></div>
       <div class="right">
-        <button class="btn sm" id="pClose">Cerrar</button>
-        <button class="btn sm hidden" id="pTxt">Subtítulos .txt</button>
-        <button class="btn sm" id="pDownload">Descargar MP3</button>
-        <button class="btn sm accent" id="pCopy">Copiar prompt</button>
+        <button class="btn sm" id="pClose" data-i18n="close"></button>
+        <button class="btn sm hidden" id="pTxt" data-i18n="pr_txt"></button>
+        <button class="btn sm" id="pDownload" data-i18n="pr_download"></button>
+        <button class="btn sm accent" id="pCopy" data-i18n="pr_copy"></button>
       </div>
     </div>
   </dialog>
 
   <dialog id="aiDialog">
-    <h2>Transcribir con IA</h2>
+    <h2 data-i18n="ai_h"></h2>
     <p id="aiSub"></p>
-    <div class="modes" role="radiogroup" aria-label="Qué quieres obtener">
-      <label class="mode"><input type="radio" name="aiMode" value="transcript"><span><b>Solo transcripción</b><small>El texto de la llamada, guardado y descargable en Markdown.</small></span></label>
-      <label class="mode"><input type="radio" name="aiMode" value="summary"><span><b>Transcripción + resumen con IA</b><small>Además, un resumen, pendientes o minuta. Se guarda aparte.</small></span></label>
+    <div class="modes" role="radiogroup" data-i18n-aria-label="ai_modesAria">
+      <label class="mode"><input type="radio" name="aiMode" value="transcript"><span data-i18n-html="ai_mode1"></span></label>
+      <label class="mode"><input type="radio" name="aiMode" value="summary"><span data-i18n-html="ai_mode2"></span></label>
     </div>
     <div class="pgrid">
       <label class="field full" id="aiPurposeRow">
-        <span>¿Qué resumen quieres?</span>
+        <span data-i18n="ai_purpose"></span>
         <select id="aiPurpose"></select>
       </label>
       <label class="field">
-        <span>Transcribir el audio con</span>
+        <span data-i18n="ai_transWith"></span>
         <select id="aiTrans"></select>
       </label>
       <label class="field" id="aiAnalRow">
-        <span>Resumir el texto con</span>
+        <span data-i18n="ai_analWith"></span>
         <select id="aiAnal"></select>
       </label>
       <label class="field">
-        <span>Tu nombre (así te identifica la IA)</span>
-        <input id="aiName" placeholder="Ej. Juan" maxlength="60">
+        <span data-i18n="yourName"></span>
+        <input id="aiName" data-i18n-placeholder="egName" maxlength="60">
       </label>
       <label class="field">
-        <span>Contexto opcional</span>
-        <input id="aiContext" placeholder="Ej. Seguimiento con cliente">
+        <span data-i18n="optContext"></span>
+        <input id="aiContext" data-i18n-placeholder="ai_contextPh">
       </label>
-      <label class="chk full hidden" id="aiSpeakersRow"><input type="checkbox" id="aiSpeakers"> Separar por hablante con IA (ChatGPT transcribe sin nombres; esto usa una consulta más)</label>
-      <label class="chk full hidden" id="aiRedoRow"><input type="checkbox" id="aiRedo"> Volver a transcribir (ya hay una transcripción guardada; reusarla no cuesta nada)</label>
-      <label class="chk full hidden" id="aiConsentRow"><input type="checkbox" id="aiConsent"> Entiendo que el audio y el texto de esta llamada se envían al proveedor que elegí, con mi clave y a mi costo.</label>
+      <label class="chk full hidden" id="aiSpeakersRow" data-i18n-html="ai_speakersChk"></label>
+      <label class="chk full hidden" id="aiRedoRow" data-i18n-html="ai_redoChk"></label>
+      <label class="chk full hidden" id="aiConsentRow" data-i18n-html="ai_consentChk"></label>
     </div>
     <details class="aiinstr" id="aiInstrBox">
-      <summary>✏️ Instrucciones para la IA <span class="aihint">(opcional)</span></summary>
+      <summary data-i18n-html="ai_instrSummary"></summary>
       <div id="aiInstrWrap">
-        <div class="instrhead"><span>Qué le pido (se guarda para este tipo de resumen)</span><button type="button" class="linkbtn" id="aiInstrReset">Restaurar original</button></div>
-        <textarea id="aiInstr" rows="7" spellcheck="false" aria-label="Instrucciones del resumen"></textarea>
+        <div class="instrhead"><span data-i18n="ai_instrHead"></span><button type="button" class="linkbtn" id="aiInstrReset" data-i18n="ai_instrReset"></button></div>
+        <textarea id="aiInstr" rows="7" spellcheck="false" data-i18n-aria-label="ai_instrAria"></textarea>
       </div>
-      <label class="instrhead" for="aiExtra"><span>Comentarios solo para esta vez</span></label>
-      <textarea id="aiExtra" rows="3" placeholder="Ej. Enfócate en precios y fechas · El otro participante se llama Dani · Términos: MOFU, BOFU, CSFacturación"></textarea>
+      <label class="instrhead" for="aiExtra"><span data-i18n="ai_extraHead"></span></label>
+      <textarea id="aiExtra" rows="3" data-i18n-placeholder="ai_extraPh"></textarea>
     </details>
-    <div class="aistep" id="aiNoKeys" hidden>Aún no tienes claves de API. Pulsa <b>Configurar claves</b> y pega la de Gemini o ChatGPT (para transcribir).</div>
+    <div class="aistep" id="aiNoKeys" hidden data-i18n-html="ai_noKeys"></div>
     <div class="aistep" id="aiStep"></div>
     <div class="bar hidden" id="aiBarWrap" style="margin-top:8px"><div id="aiBar" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa)"></div></div>
     <div class="aierr" id="aiErr"></div>
     <div class="tabs hidden" id="aiTabs">
-      <button data-tab="transcript" class="on">Transcripción</button>
-      <button data-tab="result">Resumen</button>
+      <button data-tab="transcript" class="on" data-i18n="tab_transcript"></button>
+      <button data-tab="result" data-i18n="tab_summary"></button>
     </div>
     <div class="aiplayer hidden" id="aiPlayer">
-      <button class="btn sm" id="aiListen">▶ Escuchar la llamada</button>
+      <button class="btn sm" id="aiListen" data-i18n="ai_listen"></button>
       <audio id="aiAudio" controls hidden></audio>
-      <span class="aihint" id="aiPlayHint">Toca una marca de tiempo para escuchar ese momento.</span>
+      <span class="aihint" id="aiPlayHint" data-i18n="ai_playHint"></span>
     </div>
     <div class="aiout" id="aiOut" tabindex="0"></div>
     <div class="pfoot">
-      <div class="left" id="aiNote">Mantén esta pestaña abierta mientras trabaja la IA.</div>
+      <div class="left" id="aiNote" data-i18n="ai_note"></div>
       <div class="right">
-        <button class="btn sm" id="aiClose">Cerrar</button>
-        <button class="btn sm" id="aiOpenKeys">Configurar claves</button>
-        <button class="btn sm hidden" id="aiCopy">Copiar</button>
-        <button class="btn sm hidden" id="aiSave">Descargar .md</button>
-        <button class="btn sm go" id="aiRun">✨ Generar</button>
+        <button class="btn sm" id="aiClose" data-i18n="close"></button>
+        <button class="btn sm" id="aiOpenKeys" data-i18n="ai_openKeys"></button>
+        <button class="btn sm hidden" id="aiCopy" data-i18n="copy"></button>
+        <button class="btn sm hidden" id="aiSave" data-i18n="ai_save"></button>
+        <button class="btn sm go" id="aiRun" data-i18n="ai_run"></button>
       </div>
     </div>
   </dialog>
 
   <dialog id="keysDialog">
-    <h2>Configurar IA</h2>
-    <p>Usa tu propia clave de API. Para transcribir necesitas Gemini o ChatGPT; Claude solo analiza el texto (no acepta audio).</p>
-    <div class="secnote">🔒 Tus claves se guardan <b>cifradas con AES-256</b> y solo se pueden descifrar en este navegador. Si alguien copia los datos guardados, no puede usarlas. Con un <b>PIN</b> quedan protegidas aunque copien todo tu perfil de Chrome. Las claves solo se envían al proveedor correspondiente.</div>
+    <h2 data-i18n="rec_setupAI"></h2>
+    <p data-i18n="k_p"></p>
+    <div class="secnote" data-i18n-html="k_sec"></div>
     <div id="provList"></div>
     <details class="pinbox" id="pinBox">
-      <summary>PIN de protección <span class="badge" id="pinBadge">sin PIN</span></summary>
-      <div class="phint" style="margin-top:6px">Con PIN, la extensión te lo pedirá una vez cada vez que abras la Biblioteca para usar la IA. Usa 6 o más caracteres, mejor con letras y números. Si lo olvidas, borra las claves y vuelve a ponerlas.</div>
+      <summary><span data-i18n="pin_box"></span> <span class="badge" id="pinBadge" data-i18n="pin_none"></span></summary>
+      <div class="phint" style="margin-top:6px" data-i18n="k_pinHint"></div>
       <div class="pinrow">
-        <input type="password" id="pinNew" placeholder="Nuevo PIN" autocomplete="new-password" maxlength="64">
-        <input type="password" id="pinNew2" placeholder="Repite el PIN" autocomplete="new-password" maxlength="64">
-        <button class="btn sm accent" id="pinSet">Guardar PIN</button>
-        <button class="btn sm danger hidden" id="pinRemove">Quitar PIN</button>
+        <input type="password" id="pinNew" data-i18n-placeholder="pin_newPh" autocomplete="new-password" maxlength="64">
+        <input type="password" id="pinNew2" data-i18n-placeholder="pin_new2Ph" autocomplete="new-password" maxlength="64">
+        <button class="btn sm accent" id="pinSet" data-i18n="pin_save"></button>
+        <button class="btn sm danger hidden" id="pinRemove" data-i18n="pin_remove"></button>
       </div>
     </details>
     <div class="pfoot">
-      <div class="left" id="keysStatus">Consejo: pon un límite de gasto mensual en la cuenta de cada proveedor.</div>
+      <div class="left" id="keysStatus" data-i18n="k_tip"></div>
       <div class="right">
-        <button class="btn sm" id="keysClose">Cerrar</button>
-        <button class="btn sm accent" id="keysSave">Guardar claves</button>
+        <button class="btn sm" id="keysClose" data-i18n="close"></button>
+        <button class="btn sm accent" id="keysSave" data-i18n="k_save"></button>
       </div>
     </div>
   </dialog>
 
   <dialog id="unlockDialog">
-    <h2>Desbloquear claves</h2>
-    <p>Escribe tu PIN para usar tus claves de IA.</p>
+    <h2 data-i18n="u_h"></h2>
+    <p data-i18n="u_p"></p>
     <form id="unlockForm">
       <input type="password" id="unlockPin" autocomplete="current-password" aria-label="PIN" maxlength="64">
       <div class="aierr" id="unlockErr"></div>
       <div class="dfoot">
-        <button type="button" class="btn sm" id="unlockCancel">Cancelar</button>
-        <button type="submit" class="btn sm accent">Desbloquear</button>
+        <button type="button" class="btn sm" id="unlockCancel" data-i18n="cancel"></button>
+        <button type="submit" class="btn sm accent" data-i18n="u_unlock"></button>
       </div>
     </form>
   </dialog>
 
+  <script src="lib/i18n.js"></script>
   <script src="lib/db.js"></script>
   <script src="lib/prompts.js"></script>
   <script src="lib/common.js"></script>

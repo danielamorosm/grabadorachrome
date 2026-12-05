@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-i18n-title="onb_title">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Configurar Grabadora</title>
+  <title>Set up Recorder</title>
   <link rel="stylesheet" href="lib/ui.css">
   <style>
     body { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;
@@ -32,18 +32,18 @@
 </head>
 <body>
   <main>
-    <div class="logo"><img src="icons/icon48.png" width="36" height="36" alt=""> Grabadora de Llamadas</div>
-    <h1>Listo para grabar tus llamadas</h1>
-    <p class="lead">Graba el audio de la pestaña y tu micrófono en segundo plano. Puedes cerrar el menú de la extensión y seguir grabando.</p>
+    <div class="logo"><img src="icons/icon48.png" width="36" height="36" alt=""> <span data-i18n="appName"></span></div>
+    <h1 data-i18n="onb_h1"></h1>
+    <p class="lead" data-i18n="onb_lead"></p>
 
     <div class="step">
       <div class="num" id="n1">1</div>
       <div>
-        <h2>Permite el micrófono</h2>
-        <p>Chrome te pedirá permiso una sola vez. Así tu voz también queda en la grabación.</p>
+        <h2 data-i18n="onb_s1h"></h2>
+        <p data-i18n="onb_s1p"></p>
         <div class="micbox">
-          <button class="btn accent" id="grant">Permitir micrófono</button>
-          <select id="device" class="hidden" aria-label="Micrófono"></select>
+          <button class="btn accent" id="grant" data-i18n="onb_grant"></button>
+          <select id="device" class="hidden" data-i18n-aria-label="mic"></select>
           <div class="bar hidden" id="meterWrap"><div id="meter"></div></div>
           <div class="status" id="status" role="status"></div>
         </div>
@@ -53,24 +53,25 @@
     <div class="step">
       <div class="num">2</div>
       <div>
-        <h2>Fija la extensión</h2>
-        <p>Haz clic en el ícono de piezas de rompecabezas de la barra de Chrome y fija <b>Grabadora</b> para tenerla a mano.</p>
+        <h2 data-i18n="onb_s2h"></h2>
+        <p data-i18n-html="onb_s2p"></p>
       </div>
     </div>
 
     <div class="step">
       <div class="num">3</div>
       <div>
-        <h2>Cómo se usa</h2>
+        <h2 data-i18n="onb_s3h"></h2>
         <ul>
-          <li>En la pestaña de la llamada, abre la extensión y pulsa <b>Grabar esta pestaña</b> (o <span class="kbd" id="sc">Alt+Shift+R</span>).</li>
-          <li>Aparece una ventanita flotante: arrástrala, minimízala a un punto, ocúltala o <b>sácala</b> para que quede siempre al frente.</li>
-          <li>Pulsa <b>Finalizar</b>, o deja que se detenga sola al colgar en Google Meet.</li>
-          <li>Elige <b>MP3</b> o <b>WAV</b> y se descarga en tu carpeta de Descargas › Grabaciones.</li>
+          <li data-i18n-html="onb_li1"></li>
+          <li data-i18n-html="onb_li2"></li>
+          <li data-i18n-html="onb_li3"></li>
+          <li data-i18n-html="onb_li4"></li>
         </ul>
       </div>
     </div>
   </main>
+  <script src="lib/i18n.js"></script>
   <script src="lib/common.js"></script>
   <script src="onboarding.js"></script>
 </body>

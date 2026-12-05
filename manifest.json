@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Grabadora de Llamadas",
-  "short_name": "Grabadora",
-  "version": "1.5.5",
+  "name": "__MSG_appName__",
+  "short_name": "__MSG_appShortName__",
+  "version": "1.6.0",
+  "default_locale": "en",
   "author": "Daniel Amorós",
   "homepage_url": "https://danielamoros.com/",
-  "description": "Graba el audio de tus videollamadas (pestaña + micrófono) en segundo plano y descárgalo en MP3 o WAV.",
+  "description": "__MSG_appDescription__",
   "minimum_chrome_version": "116",
   "permissions": [
     "tabCapture",
@@ -20,7 +21,7 @@
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "action": {
-    "default_title": "Grabadora de Llamadas",
+    "default_title": "__MSG_appName__",
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
   },
@@ -34,7 +35,7 @@
         "linux": "Alt+Shift+R",
         "chromeos": "Alt+Shift+R"
       },
-      "description": "Iniciar / finalizar la grabación de la pestaña actual"
+      "description": "__MSG_cmdToggle__"
     }
   },
   "content_scripts": [

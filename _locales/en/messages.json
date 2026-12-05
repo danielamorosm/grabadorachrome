@@ -1,0 +1,1019 @@
+{
+  "ai_analWith": {
+    "message": "Summarize the text with"
+  },
+  "ai_audioFail": {
+    "message": "Could not load the audio: "
+  },
+  "ai_btnRegenS": {
+    "message": "↻ Regenerate summary"
+  },
+  "ai_btnRegenT": {
+    "message": "↻ Regenerate transcript"
+  },
+  "ai_btnSpeakers": {
+    "message": "✨ Separate speakers"
+  },
+  "ai_btnSummary": {
+    "message": "✨ Generate summary"
+  },
+  "ai_btnTranscribe": {
+    "message": "✨ Transcribe"
+  },
+  "ai_cancelled": {
+    "message": "Cancelled."
+  },
+  "ai_consentChk": {
+    "message": "<input type=\"checkbox\" id=\"aiConsent\"> I understand that this call's audio and text are sent to the provider I chose, with my key and at my cost."
+  },
+  "ai_consentErr": {
+    "message": "Check the box to confirm that the audio will be sent to the provider."
+  },
+  "ai_contextPh": {
+    "message": "E.g. Client follow-up"
+  },
+  "ai_extraHead": {
+    "message": "Comments just for this time"
+  },
+  "ai_extraPh": {
+    "message": "E.g. Focus on prices and dates · The other participant is called Dani · Terms: MOFU, BOFU, CSFacturación"
+  },
+  "ai_extraPhS": {
+    "message": "E.g. Focus on prices and dates · Make it shorter · Add a to-do table"
+  },
+  "ai_extraPhT": {
+    "message": "E.g. The other participant is called Dani · Terms: MOFU, BOFU, CSFacturación · We speak Spanish and English"
+  },
+  "ai_h": {
+    "message": "Transcribe with AI"
+  },
+  "ai_instrAria": {
+    "message": "Summary instructions"
+  },
+  "ai_instrHead": {
+    "message": "What I ask for (saved for this kind of summary)"
+  },
+  "ai_instrReset": {
+    "message": "Restore original"
+  },
+  "ai_instrSummary": {
+    "message": "✏️ Instructions for the AI <span class=\"aihint\">(optional)</span>"
+  },
+  "ai_listen": {
+    "message": "▶ Listen to the call"
+  },
+  "ai_listenFrom": {
+    "message": "Listen from here"
+  },
+  "ai_mode1": {
+    "message": "<b>Transcript only</b><small>The text of the call, saved and downloadable as Markdown.</small>"
+  },
+  "ai_mode2": {
+    "message": "<b>Transcript + AI summary</b><small>Plus a summary, to-dos or minutes. Saved separately.</small>"
+  },
+  "ai_modesAria": {
+    "message": "What you want to get"
+  },
+  "ai_needKey": {
+    "message": "Set up a Gemini or ChatGPT key to transcribe."
+  },
+  "ai_needPin": {
+    "message": "The PIN is needed to use your keys."
+  },
+  "ai_noKeys": {
+    "message": "You don't have API keys yet. Press <b>Set up keys</b> and paste your Gemini or ChatGPT key (to transcribe)."
+  },
+  "ai_note": {
+    "message": "Keep this tab open while the AI works."
+  },
+  "ai_noteRegen": {
+    "message": "Regenerating it sends the audio again and is charged again; you can add comments in Instructions."
+  },
+  "ai_noteSum": {
+    "message": "Summarizing it does not charge the audio again unless you check “Transcribe again”."
+  },
+  "ai_noteSummary": {
+    "message": "Summary made with $1 on $2. Press Generate to redo it."
+  },
+  "ai_noteTrans": {
+    "message": "Transcript saved ($1, $2)."
+  },
+  "ai_openKeys": {
+    "message": "Set up keys"
+  },
+  "ai_playHint": {
+    "message": "Tap a timestamp to hear that moment."
+  },
+  "ai_preparingPct": {
+    "message": "Preparing audio $1%"
+  },
+  "ai_purpose": {
+    "message": "What kind of summary do you want?"
+  },
+  "ai_recChanged": {
+    "message": "the recording changed"
+  },
+  "ai_redoChk": {
+    "message": "<input type=\"checkbox\" id=\"aiRedo\"> Transcribe again (a transcript is already saved; reusing it costs nothing)"
+  },
+  "ai_run": {
+    "message": "✨ Generate"
+  },
+  "ai_save": {
+    "message": "Download .md"
+  },
+  "ai_saveSummary": {
+    "message": "Download summary .md"
+  },
+  "ai_saveTranscript": {
+    "message": "Download transcript .md"
+  },
+  "ai_savedTransOpt": {
+    "message": "(the saved transcript is used)"
+  },
+  "ai_speakersChk": {
+    "message": "<input type=\"checkbox\" id=\"aiSpeakers\"> Split by speaker with AI (ChatGPT transcribes without names; this uses one more request)"
+  },
+  "ai_transWith": {
+    "message": "Transcribe the audio with"
+  },
+  "appDescription": {
+    "message": "Record the audio of your video calls (tab + microphone) in the background and download it as MP3 or WAV."
+  },
+  "appName": {
+    "message": "Call Recorder"
+  },
+  "appShortName": {
+    "message": "Recorder"
+  },
+  "ask_h": {
+    "message": "Your recording is ready"
+  },
+  "ask_later": {
+    "message": "Later"
+  },
+  "ask_mp3": {
+    "message": "Small · great for sharing"
+  },
+  "ask_remember": {
+    "message": "<input type=\"checkbox\" id=\"remember\"> Remember my choice"
+  },
+  "ask_text": {
+    "message": "Which format do you want to download it in?"
+  },
+  "ask_wav": {
+    "message": "Lossless · larger file"
+  },
+  "brand": {
+    "message": "Recorder"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "cmdToggle": {
+    "message": "Start / stop recording the current tab"
+  },
+  "copied": {
+    "message": "Copied!"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "defaultFolder": {
+    "message": "Recordings"
+  },
+  "donate_amountAria": {
+    "message": "Donation amount"
+  },
+  "donate_btn": {
+    "message": "Donate"
+  },
+  "donate_text": {
+    "message": "☕ Buy me a coffee"
+  },
+  "e_badKey": {
+    "message": "the key is not valid or does not have permission"
+  },
+  "e_claudeRefusal": {
+    "message": "Claude rejected the request because of its safety filters."
+  },
+  "e_claudeResp": {
+    "message": "error in the response"
+  },
+  "e_cutMarker": {
+    "message": "[Response cut off due to length]"
+  },
+  "e_gemBlocked": {
+    "message": "Gemini rejected the request ($1)"
+  },
+  "e_gemFailed": {
+    "message": "Gemini could not process the audio"
+  },
+  "e_gemUploadUrl": {
+    "message": "Gemini did not return the upload address"
+  },
+  "e_noText": {
+    "message": "$1 returned no text"
+  },
+  "e_notFound": {
+    "message": "model or resource not found (check the model name)"
+  },
+  "e_quota": {
+    "message": "usage limit reached or account without credit"
+  },
+  "e_status": {
+    "message": "error $1"
+  },
+  "e_tooBig": {
+    "message": "the file is too large"
+  },
+  "egName": {
+    "message": "E.g. John"
+  },
+  "err_busy": {
+    "message": "A recording is already in progress."
+  },
+  "err_busyOffscreen": {
+    "message": "A recording is already in progress"
+  },
+  "err_capture": {
+    "message": "Couldn't capture the tab: $1. Open the popup from the call's tab and try again."
+  },
+  "err_encoder": {
+    "message": "Encoder error"
+  },
+  "err_exportBusy": {
+    "message": "A file is already being exported."
+  },
+  "err_fileFailed": {
+    "message": "Couldn't create the file"
+  },
+  "err_noActive": {
+    "message": "No active recording."
+  },
+  "err_noSession": {
+    "message": "No recording in progress"
+  },
+  "err_noTab": {
+    "message": "Tab not found."
+  },
+  "err_recNotFound": {
+    "message": "Recording not found"
+  },
+  "err_restricted": {
+    "message": "Chrome doesn't allow recording this page. Open your call's tab."
+  },
+  "err_start": {
+    "message": "Error starting the recording."
+  },
+  "err_startFailed": {
+    "message": "Couldn't start recording."
+  },
+  "err_txAborted": {
+    "message": "Transaction aborted"
+  },
+  "exportingFmt": {
+    "message": "Creating $1… $2%"
+  },
+  "footer": {
+    "message": "Made by <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">Daniel Amorós</a> · <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">More info</a>"
+  },
+  "k_analysisOnly": {
+    "message": "analysis only"
+  },
+  "k_del": {
+    "message": "Delete"
+  },
+  "k_delConfirm": {
+    "message": "Delete?"
+  },
+  "k_getKey": {
+    "message": "Get key →"
+  },
+  "k_keyAria": {
+    "message": "$1 key"
+  },
+  "k_modelAria": {
+    "message": "$1 model"
+  },
+  "k_modelTitle": {
+    "message": "Model for analysis"
+  },
+  "k_modelsSaved": {
+    "message": "✓ Models saved."
+  },
+  "k_noKey": {
+    "message": "No key"
+  },
+  "k_okModel": {
+    "message": "✓ The key works and the model $1 is available."
+  },
+  "k_okNoModel": {
+    "message": "✓ The key works, but your account does not have the model \"$1\". Pick one from the list in the model field."
+  },
+  "k_p": {
+    "message": "Use your own API key. To transcribe you need Gemini or ChatGPT; Claude only analyzes the text (it does not accept audio)."
+  },
+  "k_pastePh": {
+    "message": "Paste your key ($1)"
+  },
+  "k_pinHint": {
+    "message": "With a PIN, the extension will ask for it once each time you open the Library to use the AI. Use 6 or more characters, ideally letters and numbers. If you forget it, delete the keys and add them again."
+  },
+  "k_save": {
+    "message": "Save keys"
+  },
+  "k_savedPh": {
+    "message": "Saved ($1) · paste another to replace it"
+  },
+  "k_savedSt": {
+    "message": "🔒 Encrypted key saved ($1)"
+  },
+  "k_saved_one": {
+    "message": "✓ $1 key saved and encrypted."
+  },
+  "k_saved_other": {
+    "message": "✓ $1 keys saved and encrypted."
+  },
+  "k_sec": {
+    "message": "🔒 Your keys are stored <b>encrypted with AES-256</b> and can only be decrypted in this browser. If someone copies the saved data, they cannot use them. With a <b>PIN</b> they stay protected even if your whole Chrome profile is copied. Keys are only sent to the matching provider."
+  },
+  "k_tModel": {
+    "message": "Model for transcription"
+  },
+  "k_tModelAria": {
+    "message": "Transcription model"
+  },
+  "k_test": {
+    "message": "Test"
+  },
+  "k_testing": {
+    "message": "Testing…"
+  },
+  "k_tip": {
+    "message": "Tip: set a monthly spending limit in each provider's account."
+  },
+  "md_context": {
+    "message": "Context"
+  },
+  "md_date": {
+    "message": "Date"
+  },
+  "md_duration": {
+    "message": "Duration"
+  },
+  "md_madeWith": {
+    "message": "Made with"
+  },
+  "md_on": {
+    "message": " on "
+  },
+  "md_participants": {
+    "message": "Participants"
+  },
+  "mic": {
+    "message": "Microphone"
+  },
+  "micDefault": {
+    "message": "System default"
+  },
+  "micMute": {
+    "message": "Mute microphone"
+  },
+  "micUnmute": {
+    "message": "Unmute microphone"
+  },
+  "onb_blocked": {
+    "message": "Permission blocked. Click the lock/settings icon to the left of the address bar, allow the microphone and reload this page."
+  },
+  "onb_grant": {
+    "message": "Allow microphone"
+  },
+  "onb_h1": {
+    "message": "Ready to record your calls"
+  },
+  "onb_lead": {
+    "message": "Record the tab's audio and your microphone in the background. You can close the extension menu and keep recording."
+  },
+  "onb_li1": {
+    "message": "On the call's tab, open the extension and press <b>Record this tab</b> (or <span class=\"kbd\" id=\"sc\">Alt+Shift+R</span>)."
+  },
+  "onb_li2": {
+    "message": "A small floating window appears: drag it, minimize it to a dot, hide it, or <b>pop it out</b> so it always stays on top."
+  },
+  "onb_li3": {
+    "message": "Press <b>Stop</b>, or let it stop on its own when you hang up in Google Meet."
+  },
+  "onb_li4": {
+    "message": "Choose <b>MP3</b> or <b>WAV</b> and it downloads to your Downloads › Recordings folder."
+  },
+  "onb_micError": {
+    "message": "Couldn't access the microphone: $1"
+  },
+  "onb_micReady": {
+    "message": "Microphone ready. Speak and you will see the bar move."
+  },
+  "onb_noMic": {
+    "message": "No connected microphone was found."
+  },
+  "onb_s1h": {
+    "message": "Allow the microphone"
+  },
+  "onb_s1p": {
+    "message": "Chrome will ask for permission just once. That way your voice is in the recording too."
+  },
+  "onb_s2h": {
+    "message": "Pin the extension"
+  },
+  "onb_s2p": {
+    "message": "Click the puzzle-piece icon in the Chrome toolbar and pin <b>Recorder</b> to keep it handy."
+  },
+  "onb_s3h": {
+    "message": "How to use it"
+  },
+  "onb_title": {
+    "message": "Set up Recorder"
+  },
+  "optContext": {
+    "message": "Optional context"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "pin_box": {
+    "message": "Protection PIN"
+  },
+  "pin_change": {
+    "message": "Change PIN"
+  },
+  "pin_encrypting": {
+    "message": "Encrypting with the new PIN…"
+  },
+  "pin_locked": {
+    "message": "with PIN · locked"
+  },
+  "pin_mismatch": {
+    "message": "✗ The PINs do not match."
+  },
+  "pin_new2Ph": {
+    "message": "Repeat the PIN"
+  },
+  "pin_newPh": {
+    "message": "New PIN"
+  },
+  "pin_none": {
+    "message": "no PIN"
+  },
+  "pin_remove": {
+    "message": "Remove PIN"
+  },
+  "pin_removed": {
+    "message": "PIN removed. The keys remain encrypted on this computer."
+  },
+  "pin_save": {
+    "message": "Save PIN"
+  },
+  "pin_saved": {
+    "message": "✓ PIN saved. We will ask for it when you use the AI on each visit."
+  },
+  "pin_short": {
+    "message": "✗ The PIN must be at least 6 characters long."
+  },
+  "pin_with": {
+    "message": "with PIN"
+  },
+  "popup_currentTab": {
+    "message": "Current tab"
+  },
+  "popup_exporting": {
+    "message": "Creating file…"
+  },
+  "popup_focus": {
+    "message": "Go to the call's tab"
+  },
+  "popup_grantMic2": {
+    "message": "Grant permission"
+  },
+  "popup_library": {
+    "message": "View recordings"
+  },
+  "popup_libraryTitle": {
+    "message": "Open the recordings library"
+  },
+  "popup_noMic": {
+    "message": "Recording without microphone."
+  },
+  "popup_noShortcut": {
+    "message": "no shortcut"
+  },
+  "popup_record": {
+    "message": "Record this tab"
+  },
+  "popup_restricted": {
+    "message": "Chrome doesn't allow recording this page. Open your call's tab and reopen this menu."
+  },
+  "popup_shortcutHint": {
+    "message": "Shortcut: <span class=\"kbd\" id=\"shortcut\">Alt+Shift+R</span> · you can close this menu, recording keeps going."
+  },
+  "pp_coaching": {
+    "message": "Tips to run the call better"
+  },
+  "pp_coachingHint": {
+    "message": "Feedback on how you led the conversation"
+  },
+  "pp_minutes": {
+    "message": "Email-ready minutes with agreements"
+  },
+  "pp_minutesHint": {
+    "message": "Ready to paste and send"
+  },
+  "pp_summary": {
+    "message": "General summary"
+  },
+  "pp_summaryHint": {
+    "message": "The most important points in a 2-minute read"
+  },
+  "pp_todo": {
+    "message": "To-do list"
+  },
+  "pp_todoHint": {
+    "message": "Tasks with owner, date and priority"
+  },
+  "pp_transcript": {
+    "message": "Transcript with speakers only"
+  },
+  "pp_transcriptHint": {
+    "message": "Full text, who said what"
+  },
+  "pr_captions": {
+    "message": "Include Meet captions"
+  },
+  "pr_contextPh": {
+    "message": "E.g. CRM client follow-up; goal: close the scope"
+  },
+  "pr_copy": {
+    "message": "Copy prompt"
+  },
+  "pr_download": {
+    "message": "Download MP3"
+  },
+  "pr_generatedAria": {
+    "message": "Generated prompt"
+  },
+  "pr_h": {
+    "message": "Prompt for your AI"
+  },
+  "pr_p": {
+    "message": "Upload the MP3 to ChatGPT, Gemini or Claude and paste this prompt. It includes who speaks and when, based on what the recorder measured."
+  },
+  "pr_people": {
+    "message": "Participants (comma-separated)"
+  },
+  "pr_peoplePh": {
+    "message": "E.g. Ana López, Luis (client)"
+  },
+  "pr_purpose": {
+    "message": "What do you need it for?"
+  },
+  "pr_transcript": {
+    "message": "<input type=\"checkbox\" id=\"pTranscript\"> Also include the full transcript in the answer"
+  },
+  "pr_txt": {
+    "message": "Captions .txt"
+  },
+  "q_high": {
+    "message": "44.1 kHz · best for music"
+  },
+  "q_voice": {
+    "message": "16 kHz · best for notes and transcripts"
+  },
+  "r_aiTitleHas": {
+    "message": "View, listen to and regenerate the transcript"
+  },
+  "r_aiTitleNo": {
+    "message": "Transcribe with your Gemini or ChatGPT key"
+  },
+  "r_askText": {
+    "message": "“$1” · $2. Which format do you want to download it in?"
+  },
+  "r_capLines": {
+    "message": "$1 caption lines with names"
+  },
+  "r_captionsN": {
+    "message": "Include Meet captions ($1 lines)"
+  },
+  "r_captionsSuffix": {
+    "message": " captions.txt"
+  },
+  "r_confirmDelete": {
+    "message": "Delete?"
+  },
+  "r_copiedStatus": {
+    "message": "Done. Open your AI, attach the MP3 and paste with Ctrl+V."
+  },
+  "r_decoding": {
+    "message": "Decoding the audio (may take a while for long files)"
+  },
+  "r_delete": {
+    "message": "Delete"
+  },
+  "r_download": {
+    "message": "Download"
+  },
+  "r_downloadingMp3": {
+    "message": "Downloading MP3…"
+  },
+  "r_exportFail": {
+    "message": "Couldn't export: $1"
+  },
+  "r_genSummary": {
+    "message": "Generate summary"
+  },
+  "r_listen": {
+    "message": "Listen"
+  },
+  "r_liveNow": {
+    "message": "Recording now"
+  },
+  "r_loadFail": {
+    "message": "Couldn't load “$1”: $2"
+  },
+  "r_loading": {
+    "message": "Loading “$1”…"
+  },
+  "r_meetSpeakers": {
+    "message": "Meet identified as speaking: $1"
+  },
+  "r_mp3": {
+    "message": "MP3 audio <small>smaller</small>"
+  },
+  "r_nameAria": {
+    "message": "Recording name"
+  },
+  "r_noAudio": {
+    "message": "the file has no audio."
+  },
+  "r_noSpeakers": {
+    "message": "This recording has no data on who is speaking (older version or no microphone). The AI will tell the voices apart on its own."
+  },
+  "r_pStatus": {
+    "message": "Upload the MP3 to the AI and paste the prompt in the same message."
+  },
+  "r_participants_one": {
+    "message": "$1 participant"
+  },
+  "r_participants_other": {
+    "message": "$1 participants"
+  },
+  "r_playFail": {
+    "message": "Couldn't play: $1"
+  },
+  "r_promptOnly": {
+    "message": "Prompt only"
+  },
+  "r_promptTitle": {
+    "message": "Copy a prompt to paste into ChatGPT, Gemini or Claude"
+  },
+  "r_reading": {
+    "message": "Reading the file"
+  },
+  "r_recovered": {
+    "message": "Recovered"
+  },
+  "r_recoveredTitle": {
+    "message": "The browser closed during the recording; what was saved has been recovered"
+  },
+  "r_saving": {
+    "message": "Saving $1 of $2"
+  },
+  "r_sumTitle": {
+    "message": "Summary, to-dos or minutes from the transcript (the audio is not charged again)"
+  },
+  "r_summarized": {
+    "message": "Summarized"
+  },
+  "r_summarizedTitle": {
+    "message": "Already has a saved summary"
+  },
+  "r_tmd": {
+    "message": "Transcript .md"
+  },
+  "r_tooBig": {
+    "message": "the file is $1; the maximum is $2."
+  },
+  "r_transcribeAI": {
+    "message": "Transcribe with AI"
+  },
+  "r_transcribed": {
+    "message": "Transcribed"
+  },
+  "r_transcribedTitle": {
+    "message": "Already has a saved transcript"
+  },
+  "r_transcriptSuffix": {
+    "message": " - transcript.md"
+  },
+  "r_turns": {
+    "message": "$1 you/others turns · you ~$2% of the time"
+  },
+  "r_unreadable": {
+    "message": "Chrome couldn't read this file. Try MP3, M4A, WAV, OGG, WebM or MP4."
+  },
+  "r_uploaded": {
+    "message": "Uploaded"
+  },
+  "r_uploadedFallback": {
+    "message": "Uploaded audio"
+  },
+  "r_uploadedTitle": {
+    "message": "Audio loaded from your computer"
+  },
+  "r_usage_one": {
+    "message": "$1 recording · $2 used"
+  },
+  "r_usage_other": {
+    "message": "$1 recordings · $2 used"
+  },
+  "r_voice16": {
+    "message": "Voice 16 kHz"
+  },
+  "r_wav": {
+    "message": "WAV audio <small>uncompressed</small>"
+  },
+  "recFallback": {
+    "message": "Recording"
+  },
+  "rec_aiKeysTitle": {
+    "message": "Gemini, ChatGPT and Claude API keys"
+  },
+  "rec_donatePaypal": {
+    "message": "Donate with PayPal"
+  },
+  "rec_empty": {
+    "message": "<b>No recordings yet</b>Open your call's tab and press “Record this tab” in the extension.<br>Already have an audio file? <button class=\"linkbtn\" id=\"uploadEmpty\">Load it here</button> or drag it onto this page."
+  },
+  "rec_footer": {
+    "message": "Call Recorder · Made by <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">Daniel Amorós</a> · <a href=\"https://danielamoros.com/\" target=\"_blank\" rel=\"noopener\">danielamoros.com</a>"
+  },
+  "rec_setupAI": {
+    "message": "Set up AI"
+  },
+  "rec_title": {
+    "message": "My recordings"
+  },
+  "rec_upload": {
+    "message": "Load audio"
+  },
+  "rec_uploadTitle": {
+    "message": "Load an audio or video you already have to listen to it, convert it or summarize it with AI"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "s_gap": {
+    "message": "⚠️ [Not transcribed from $1 to $2: the AI did not return this stretch or it was silence]"
+  },
+  "s_gaps_one": {
+    "message": "⚠️ $1 stretch not transcribed (see marks above). It may be silence; if not, check \"Transcribe again\"."
+  },
+  "s_gaps_other": {
+    "message": "⚠️ $1 stretches not transcribed (see marks above). It may be silence; if not, check \"Transcribe again\"."
+  },
+  "s_gemini": {
+    "message": "Gemini is transcribing$1…"
+  },
+  "s_hint": {
+    "message": "Work video call."
+  },
+  "s_hintPeople": {
+    "message": " Participants: "
+  },
+  "s_identifying": {
+    "message": "identifying each speaker"
+  },
+  "s_incomplete": {
+    "message": "Part$1 was incomplete; transcribing it again in shorter stretches…"
+  },
+  "s_openai": {
+    "message": "Transcribing with ChatGPT: part $1 of $2…"
+  },
+  "s_part": {
+    "message": " (part $1 of $2)"
+  },
+  "s_prep": {
+    "message": "Preparing the audio$1…"
+  },
+  "s_stretch": {
+    "message": " · stretch $1–$2"
+  },
+  "s_summarizing": {
+    "message": "summarizing the call"
+  },
+  "s_upload": {
+    "message": "Uploading the audio to Gemini$1…"
+  },
+  "s_working": {
+    "message": "$1 is $2…"
+  },
+  "set_autoStop": {
+    "message": "Stop when Meet call ends"
+  },
+  "set_autoStopDesc": {
+    "message": "Detects when the call ends"
+  },
+  "set_fmtAsk": {
+    "message": "Ask"
+  },
+  "set_folder": {
+    "message": "Folder in Downloads"
+  },
+  "set_format": {
+    "message": "Format when done"
+  },
+  "set_grantMic": {
+    "message": "Allow"
+  },
+  "set_micMissing": {
+    "message": "Microphone permission needed"
+  },
+  "set_micOn": {
+    "message": "Your voice is mixed with the call"
+  },
+  "set_more": {
+    "message": "More options"
+  },
+  "set_mp3": {
+    "message": "MP3 quality"
+  },
+  "set_qHigh": {
+    "message": "High"
+  },
+  "set_qVoice": {
+    "message": "Voice"
+  },
+  "set_quality": {
+    "message": "Quality"
+  },
+  "set_saveAs": {
+    "message": "Ask where to save"
+  },
+  "set_shortcuts": {
+    "message": "Change keyboard shortcut"
+  },
+  "set_testMic": {
+    "message": "Test microphone"
+  },
+  "set_widget": {
+    "message": "Floating window"
+  },
+  "set_widgetDesc": {
+    "message": "Discreet = just a dot"
+  },
+  "set_widgetFull": {
+    "message": "Full"
+  },
+  "set_widgetHidden": {
+    "message": "Hidden"
+  },
+  "set_widgetMini": {
+    "message": "Mini"
+  },
+  "st_paused": {
+    "message": "Paused"
+  },
+  "st_recording": {
+    "message": "Recording"
+  },
+  "st_starting": {
+    "message": "Starting…"
+  },
+  "st_stopping": {
+    "message": "Saving…"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "tab_summary": {
+    "message": "Summary"
+  },
+  "tab_transcript": {
+    "message": "Transcript"
+  },
+  "toast_noMic": {
+    "message": "Recording without microphone: permission is missing. Grant it in the tab that just opened."
+  },
+  "u_h": {
+    "message": "Unlock keys"
+  },
+  "u_p": {
+    "message": "Enter your PIN to use your AI keys."
+  },
+  "u_unlock": {
+    "message": "Unlock"
+  },
+  "v_badPinDecrypt": {
+    "message": "Could not decrypt the key with this PIN."
+  },
+  "v_cantDecrypt": {
+    "message": "Could not decrypt the saved key (was the browser data cleared?). Enter it again in Set up AI."
+  },
+  "v_emptyKey": {
+    "message": "The key is empty"
+  },
+  "v_noKey": {
+    "message": "There is no saved key for this provider"
+  },
+  "v_pinShort": {
+    "message": "The PIN must be at least 6 characters long"
+  },
+  "v_unlockCurrent": {
+    "message": "Unlock with your current PIN first"
+  },
+  "v_unlockFirst": {
+    "message": "Unlock with your PIN first"
+  },
+  "v_wrongPin": {
+    "message": "Wrong PIN"
+  },
+  "w_aiPrompt": {
+    "message": "✨ AI prompt"
+  },
+  "w_backToPage": {
+    "message": "Back to the page"
+  },
+  "w_callEnded": {
+    "message": "The call ended. "
+  },
+  "w_captionsTip": {
+    "message": "Tip: turn on Meet captions (CC) to save who said what, by name."
+  },
+  "w_closeKeep": {
+    "message": "Close (stays in the library)"
+  },
+  "w_downloaded": {
+    "message": "Downloaded"
+  },
+  "w_failed": {
+    "message": "Something went wrong"
+  },
+  "w_generating": {
+    "message": "Generating $1…"
+  },
+  "w_hide": {
+    "message": "Hide (discreet mode)"
+  },
+  "w_light": {
+    "message": "Small"
+  },
+  "w_lossless": {
+    "message": "Lossless"
+  },
+  "w_micNA": {
+    "message": "Microphone not available"
+  },
+  "w_micOn": {
+    "message": "Microphone"
+  },
+  "w_miniTitle": {
+    "message": "Recording · click to open"
+  },
+  "w_minimize": {
+    "message": "Minimize to a dot"
+  },
+  "w_pipFailed": {
+    "message": "Couldn't open the floating window: $1"
+  },
+  "w_pipOut": {
+    "message": "Pop out to a floating window (always on top)"
+  },
+  "w_ready": {
+    "message": "Recording ready"
+  },
+  "w_remember": {
+    "message": "Remember"
+  },
+  "w_retryLibrary": {
+    "message": "Open the library to retry"
+  },
+  "w_showInFolder": {
+    "message": "Show in folder"
+  },
+  "w_tabAudio": {
+    "message": "Tab audio"
+  },
+  "w_tabSilent": {
+    "message": "The tab stopped playing audio. "
+  },
+  "w_viewLibrary": {
+    "message": "View library"
+  },
+  "w_whichFormat": {
+    "message": "Which format do you want?"
+  },
+  "yourName": {
+    "message": "Your name (how the AI identifies you)"
+  }
+}

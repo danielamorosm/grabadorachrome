@@ -37,23 +37,23 @@ function render() {
   $('exportView').classList.toggle('hidden', !state.exporting || rec);
 
   if (state.exporting) {
-    $('exportLabel').textContent = `Generando ${String(state.exporting.format).toUpperCase()}… ${state.exporting.pct || 0}%`;
+    $('exportLabel').textContent = _t('exportingFmt', [String(state.exporting.format).toUpperCase(), state.exporting.pct || 0]);
     $('exportBar').style.transform = `scaleX(${(state.exporting.pct || 0) / 100})`;
   }
 
   if (rec) {
     const paused = state.status === 'paused';
     $('liveDot').className = 'dot' + (paused ? ' paused' : '');
-    $('liveLabel').textContent = { recording: 'Grabando', paused: 'En pausa', starting: 'Iniciando…', stopping: 'Guardando…' }[state.status];
+    $('liveLabel').textContent = { recording: _t('st_recording'), paused: _t('st_paused'), starting: _t('st_starting'), stopping: _t('st_stopping') }[state.status];
     $('liveTitle').textContent = state.tabTitle || '';
     $('pauseBtn').innerHTML = paused ? ICON.play : ICON.pause;
-    $('pauseBtn').title = paused ? 'Reanudar' : 'Pausar';
+    $('pauseBtn').title = paused ? _t('resume') : _t('pause');
     $('pauseBtn').setAttribute('aria-label', $('pauseBtn').title);
     const micAvail = state.includeMic && state.micOk;
     $('micBtn').classList.toggle('hidden', !micAvail);
     $('micBtn').innerHTML = state.micMuted ? ICON.micOff : ICON.mic;
     $('micBtn').classList.toggle('active', !!state.micMuted);
-    $('micBtn').title = state.micMuted ? 'Activar micrófono' : 'Silenciar micrófono';
+    $('micBtn').title = state.micMuted ? _t('micUnmute') : _t('micMute');
     $('micMeter').classList.toggle('off', !micAvail || state.micMuted);
     $('micWarn').classList.toggle('hidden', !(state.includeMic && !state.micOk));
     const busy = state.status === 'starting' || state.status === 'stopping';
@@ -78,8 +78,8 @@ function renderSettings() {
   $('mp3Kbps').value = String(settings.mp3Kbps);
   if (document.activeElement !== $('folder')) $('folder').value = settings.folder || '';
   $('qualityDesc').textContent = settings.quality === 'high'
-    ? '44.1 kHz · ideal para música'
-    : '16 kHz · ideal para notas y transcribir';
+    ? _t('q_high')
+    : _t('q_voice');
 }
 
 async function loadMics() {
@@ -91,18 +91,18 @@ async function loadMics() {
   const sel = $('micDevice');
   $('grantMic').classList.toggle('hidden', granted);
   sel.classList.toggle('hidden', !granted);
-  $('micStatus').textContent = granted ? 'Tu voz se mezcla con la llamada' : 'Falta dar permiso al micrófono';
+  $('micStatus').textContent = granted ? _t('set_micOn') : _t('set_micMissing');
   if (!granted) return;
   const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
   sel.innerHTML = '';
   const def = document.createElement('option');
   def.value = 'default';
-  def.textContent = 'Predeterminado del sistema';
+  def.textContent = _t('micDefault');
   sel.append(def);
   devices.filter((d) => d.deviceId !== 'default' && d.deviceId !== 'communications').forEach((d) => {
     const o = document.createElement('option');
     o.value = d.deviceId;
-    o.textContent = d.label || 'Micrófono';
+    o.textContent = d.label || _t('mic');
     sel.append(o);
   });
   sel.value = [...sel.options].some((o) => o.value === settings.micDeviceId) ? settings.micDeviceId : 'default';
@@ -122,7 +122,7 @@ async function init() {
   activeTab = tabs[0];
 
   if (activeTab) {
-    $('tabTitle').textContent = activeTab.title || 'Pestaña actual';
+    $('tabTitle').textContent = activeTab.title || _t('popup_currentTab');
     try { $('tabHost').textContent = new URL(activeTab.url).host; } catch (_) { $('tabHost').textContent = ''; }
     if (activeTab.favIconUrl && /^https?:|^data:/.test(activeTab.favIconUrl)) $('tabIcon').src = activeTab.favIconUrl;
     const restricted = isRestricted(activeTab.url);
@@ -132,7 +132,7 @@ async function init() {
 
   chrome.commands.getAll().then((cmds) => {
     const c = cmds.find((x) => x.name === 'toggle-recording');
-    $('shortcut').textContent = (c && c.shortcut) || 'sin atajo';
+    $('shortcut').textContent = (c && c.shortcut) || _t('popup_noShortcut');
   });
 
   renderSettings();
@@ -147,7 +147,7 @@ $('recordBtn').addEventListener('click', async () => {
   $('recordBtn').disabled = true;
   const r = await send({ type: 'START', tabId: activeTab && activeTab.id });
   $('recordBtn').disabled = false;
-  if (!r || !r.ok) showError((r && r.error) || 'No se pudo iniciar la grabación.');
+  if (!r || !r.ok) showError((r && r.error) || _t('err_startFailed'));
   else { state = r.state; render(); }
 });
 $('stopBtn').addEventListener('click', () => { state.status = 'stopping'; render(); send({ type: 'STOP' }); });

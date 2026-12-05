@@ -9,6 +9,7 @@ function send(msg) {
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg.target !== 'offscreen') return;
+  if (msg.texts) Object.assign(I18N_OVERRIDES, msg.texts); // textos traducidos (aquí no hay chrome.i18n)
   const handlers = {
     start: () => start(msg),
     stop: () => stop(msg.reason || 'user').then(() => ({ ok: true })),
@@ -47,7 +48,7 @@ function buildGraph(rate, tabStream, micStream) {
 }
 
 async function start({ streamId, recId, title, url, settings }) {
-  if (session) throw new Error('Ya hay una grabación en curso');
+  if (session) throw new Error(_t('err_busyOffscreen'));
   await markInterrupted();
 
   const tabStream = await navigator.mediaDevices.getUserMedia({
@@ -321,14 +322,14 @@ function setParticipants(names) {
 }
 
 function setPaused(value) {
-  if (!session) throw new Error('No hay grabación');
+  if (!session) throw new Error(_t('err_noSession'));
   session.paused = !!value;
   session.worklet.port.postMessage({ type: 'pause', value: !!value });
   return { ok: true };
 }
 
 function setMicMuted(muted) {
-  if (!session) throw new Error('No hay grabación');
+  if (!session) throw new Error(_t('err_noSession'));
   if (session.micGain) session.micGain.gain.value = muted ? 0 : 1;
   return { ok: true };
 }
