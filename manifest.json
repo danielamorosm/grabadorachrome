@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Grabadora de Llamadas",
   "short_name": "Grabadora",
-  "version": "1.3.0",
+  "version": "1.5.5",
   "author": "Daniel Amorós",
   "homepage_url": "https://danielamoros.com/",
   "description": "Graba el audio de tus videollamadas (pestaña + micrófono) en segundo plano y descárgalo en MP3 o WAV.",
@@ -27,7 +27,13 @@
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "commands": {
     "toggle-recording": {
-      "suggested_key": { "default": "Alt+Shift+R" },
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "windows": "Alt+Shift+R",
+        "mac": "Alt+Shift+R",
+        "linux": "Alt+Shift+R",
+        "chromeos": "Alt+Shift+R"
+      },
       "description": "Iniciar / finalizar la grabación de la pestaña actual"
     }
   },
