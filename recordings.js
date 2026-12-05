@@ -28,27 +28,41 @@ async function render() {
     const badge = live ? '<span class="badge live">Grabando ahora</span>'
       : r.status === 'interrupted' ? '<span class="badge" title="El navegador se cerró durante la grabación; se recuperó lo guardado">Recuperada</span>' : '';
     const dis = live || busy.has(r.id) ? 'disabled' : '';
+    const hasT = !!(r.ai && r.ai.transcript);
+    const hasS = hasT && r.ai.results && Object.keys(r.ai.results).some((k) => k !== 'transcript');
+    const ld = live ? 'disabled' : '';
+    const people = r.participants && r.participants.length ? r.participants : null;
     return `
       <article class="item ${r.id === askId ? 'highlight' : ''}" data-id="${esc(r.id)}">
-        <div style="min-width:0">
-          <input class="name" value="${esc(r.title)}" aria-label="Nombre de la grabación" ${live ? 'disabled' : ''}>
-          <div class="meta">
-            <span>${fmtDate(r.startedAt)}</span>
-            <span>${fmtDuration(dur)}</span>
-            <span>${r.sampleRate === 16000 ? 'Voz 16 kHz' : (r.sampleRate / 1000).toFixed(1) + ' kHz'}</span>
-            <span>≈ ${fmtBytes(r.samples * 2)} en WAV</span>
-            ${r.participants && r.participants.length ? `<span title="${esc(r.participants.join(', '))}">${r.participants.length} participante${r.participants.length === 1 ? '' : 's'}</span>` : ''}
-            ${r.ai && r.ai.transcript ? '<span class="badge ok" title="Ya tiene transcripción guardada">Transcrita</span>' : ''}
-            ${badge}
-          </div>
+        <div class="top">
+          <textarea class="name" rows="1" spellcheck="false" aria-label="Nombre de la grabación" ${ld}>${esc(r.title)}</textarea>
+          <button class="btn sm icon ghost danger" data-act="del" title="Eliminar" aria-label="Eliminar" ${ld}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+        </div>
+        <div class="meta">
+          <span>${fmtDate(r.startedAt)}</span>
+          <span>${fmtDuration(dur)}</span>
+          ${people ? `<span title="${esc(people.join(', '))}">${people.length} participante${people.length === 1 ? '' : 's'}</span>` : ''}
+          <span class="dim">${r.sampleRate === 16000 ? 'Voz 16 kHz' : (r.sampleRate / 1000).toFixed(1) + ' kHz'} · ≈ ${fmtBytes(r.samples * 2)}</span>
+          ${r.source === 'upload' ? '<span class="badge ok" title="Audio cargado desde tu computadora">Cargado</span>' : ''}
+          ${hasT ? '<span class="badge ok" title="Ya tiene transcripción guardada">Transcrita</span>' : ''}
+          ${hasS ? '<span class="badge ok" title="Ya tiene resumen guardado">Resumida</span>' : ''}
+          ${badge}
         </div>
         <div class="actions">
-          <button class="btn sm icon" data-act="play" title="Escuchar" aria-label="Escuchar" ${dis}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
-          <button class="btn sm go" data-act="ai" title="Transcribir y resumir con tu clave de Gemini, ChatGPT o Claude" ${live ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6 5.6 1.9-5.6 1.9L12 17l-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>Resumir con IA</button>
-          <button class="btn sm ai" data-act="prompt" title="Generar prompt para transcribir y resumir con IA" ${live ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6 5.6 1.9-5.6 1.9L12 17l-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>Solo prompt</button>
-          <button class="btn sm" data-act="dl" data-fmt="mp3" ${dis}>MP3</button>
-          <button class="btn sm" data-act="dl" data-fmt="wav" ${dis}>WAV</button>
-          <button class="btn sm icon danger" data-act="del" title="Eliminar" aria-label="Eliminar" ${live ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+          <button class="btn sm" data-act="play" title="Escuchar" ${dis}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>Escuchar</button>
+          <span class="sep"></span>
+          <button class="btn sm ${hasT ? '' : 'go'}" data-act="ai" title="${hasT ? 'Ver, escuchar y regenerar la transcripción' : 'Transcribir con tu clave de Gemini o ChatGPT'}" ${ld}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6 5.6 1.9-5.6 1.9L12 17l-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>${hasT ? 'Transcripción' : 'Transcribir con IA'}</button>
+          ${hasT ? `<button class="btn sm go" data-act="sum" title="Resumen, pendientes o minuta a partir de la transcripción (no vuelve a cobrar el audio)" ${ld}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6 5.6 1.9-5.6 1.9L12 17l-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>${hasS ? 'Resumen' : 'Generar resumen'}</button>` : ''}
+          <span class="grow"></span>
+          <button class="btn sm ghost" data-act="prompt" title="Copiar un prompt para pegarlo en ChatGPT, Gemini o Claude" ${ld}>Solo prompt</button>
+          <details class="menu">
+            <summary class="btn sm" ${dis ? 'aria-disabled="true"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Descargar<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="pop">
+              <button data-act="dl" data-fmt="mp3" ${dis}>Audio MP3 <small>más ligero</small></button>
+              <button data-act="dl" data-fmt="wav" ${dis}>Audio WAV <small>sin compresión</small></button>
+              ${hasT ? '<button data-act="tmd">Transcripción .md</button>' : ''}
+            </div>
+          </details>
         </div>
       </article>`;
   }).join('');
@@ -126,10 +140,17 @@ $('list').addEventListener('click', async (e) => {
   if (!b) return;
   const item = b.closest('.item');
   const id = item.dataset.id;
+  const menu = b.closest('details.menu');
+  if (menu) menu.open = false;
   if (b.dataset.act === 'dl') download(id, b.dataset.fmt, item);
   if (b.dataset.act === 'play') play(id, item);
   if (b.dataset.act === 'prompt') openPrompt(id);
   if (b.dataset.act === 'ai') openAI(id);
+  if (b.dataset.act === 'sum') openAI(id, 'summary');
+  if (b.dataset.act === 'tmd') {
+    const rec = await GrabadoraDB.getRecording(id);
+    if (rec && rec.ai && rec.ai.transcript) saveTextFile(`${buildBaseName(rec)} - transcripcion.md`, transcriptMarkdown(rec));
+  }
   if (b.dataset.act === 'del') {
     if (b.dataset.confirm) {
       await GrabadoraDB.deleteRecording(id);
@@ -150,7 +171,11 @@ $('list').addEventListener('change', async (e) => {
   await GrabadoraDB.updateRecording(id, { title });
 });
 $('list').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && e.target.classList.contains('name')) e.target.blur();
+  if (e.key === 'Enter' && e.target.classList.contains('name')) { e.preventDefault(); e.target.blur(); }
+});
+// Cierra el menú Descargar al hacer clic fuera o abrir otro.
+document.addEventListener('click', (e) => {
+  document.querySelectorAll('details.menu[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
 });
 
 // ---------- diálogo de formato ----------
@@ -297,7 +322,125 @@ $('pDownload').addEventListener('click', () => {
 });
 $('pClose').addEventListener('click', () => $('promptDialog').close());
 
-render().then(() => {
+// ---------- cargar un audio existente ----------
+// Se decodifica en el navegador, se pasa a voz mono 16 kHz y se guarda igual que una grabación,
+// así funcionan escuchar, MP3/WAV, Resumir con IA y Solo prompt sin cambios.
+const IMPORT_RATE = 16000;
+const IMPORT_MAX_BYTES = 600 * 1024 * 1024;
+
+function importStatusEl() {
+  let el = $('importStatus');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'importStatus';
+    el.className = 'item importing';
+    el.style.marginTop = '24px';
+    $('list').before(el);
+  }
+  return el;
+}
+
+async function importFile(file) {
+  const el = importStatusEl();
+  const title = file.name.replace(/\.[^.]+$/, '') || 'Audio cargado';
+  el.innerHTML = `<div style="min-width:0"><b>Cargando “${esc(title)}”…</b><div class="meta"><span class="ist">Leyendo el archivo</span></div><div class="bar"><div style="background:linear-gradient(90deg,#818cf8,#a78bfa);transform:scaleX(.05)"></div></div></div>`;
+  const st = el.querySelector('.ist');
+  const bar = el.querySelector('.bar > div');
+  const setBar = (f) => { bar.style.transform = `scaleX(${Math.max(0.05, Math.min(1, f))})`; };
+  if (file.size > IMPORT_MAX_BYTES) throw new Error(`el archivo pesa ${fmtBytes(file.size)}; el máximo es ${fmtBytes(IMPORT_MAX_BYTES)}.`);
+
+  const raw = await file.arrayBuffer();
+  st.textContent = 'Decodificando el audio (puede tardar en archivos largos)';
+  setBar(0.15);
+  let audio;
+  try {
+    // Un contexto a 16 kHz hace que Chrome entregue el audio ya remuestreado.
+    audio = await new OfflineAudioContext(1, 1, IMPORT_RATE).decodeAudioData(raw);
+  } catch (_) {
+    throw new Error('Chrome no pudo leer este archivo. Prueba con MP3, M4A, WAV, OGG, WebM o MP4.');
+  }
+  const total = audio.length;
+  if (!total) throw new Error('el archivo no tiene audio.');
+
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  await GrabadoraDB.putRecording({
+    id, title, url: '', startedAt: now, endedAt: now, sampleRate: IMPORT_RATE,
+    samples: 0, chunks: 0, status: 'importing', source: 'upload', fileName: file.name,
+  });
+  try {
+    const chs = [];
+    for (let c = 0; c < audio.numberOfChannels; c++) chs.push(audio.getChannelData(c));
+    const n = chs.length;
+    const CHUNK = IMPORT_RATE * 5;
+    let seq = 0;
+    for (let off = 0; off < total; off += CHUNK) {
+      const len = Math.min(CHUNK, total - off);
+      const out = new Int16Array(len);
+      for (let i = 0; i < len; i++) {
+        let v = 0;
+        for (let c = 0; c < n; c++) v += chs[c][off + i];
+        v /= n;
+        out[i] = v < -1 ? -32768 : v > 1 ? 32767 : Math.round(v * 32767);
+      }
+      await GrabadoraDB.addChunk(id, seq++, out.buffer);
+      if (seq % 24 === 0) {
+        setBar(0.2 + 0.8 * (off + len) / total);
+        st.textContent = `Guardando ${fmtDuration((off + len) / IMPORT_RATE)} de ${fmtDuration(total / IMPORT_RATE)}`;
+      }
+    }
+    await GrabadoraDB.updateRecording(id, { samples: total, chunks: seq, status: 'complete' });
+  } catch (e) {
+    await GrabadoraDB.deleteRecording(id).catch(() => {});
+    throw e;
+  }
+  return id;
+}
+
+let importing = Promise.resolve();
+function importFiles(files) {
+  const list = [...files].filter((f) => /^(audio|video)\//.test(f.type) || /\.(mp3|m4a|wav|ogg|oga|opus|webm|mp4|aac|flac)$/i.test(f.name));
+  if (!list.length) return;
+  importing = importing.then(async () => {
+    for (const f of list) {
+      try {
+        const id = await importFile(f);
+        $('importStatus') && $('importStatus').remove();
+        askId = id;
+        await render();
+        askId = null;
+      } catch (e) {
+        const el = importStatusEl();
+        el.innerHTML = `<div style="color:#fca5a5;font-size:13px">No se pudo cargar “${esc(f.name)}”: ${esc(e.message)}</div><button class="btn sm" data-close>Cerrar</button>`;
+        el.querySelector('[data-close]').onclick = () => el.remove();
+      }
+    }
+  });
+}
+
+$('uploadBtn').addEventListener('click', () => $('uploadInput').click());
+$('uploadEmpty').addEventListener('click', () => $('uploadInput').click());
+$('uploadInput').addEventListener('change', (e) => { importFiles(e.target.files); e.target.value = ''; });
+
+let dragDepth = 0;
+const hasFiles = (e) => [...(e.dataTransfer && e.dataTransfer.types || [])].includes('Files');
+document.addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; dragDepth++; document.body.classList.add('dragging'); });
+document.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dragging'); } });
+document.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+document.addEventListener('drop', (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  dragDepth = 0;
+  document.body.classList.remove('dragging');
+  importFiles(e.dataTransfer.files);
+});
+
+// Si se cerró la página a media carga, quita lo que quedó a medias.
+GrabadoraDB.listRecordings()
+  .then((recs) => Promise.all(recs.filter((r) => r.status === 'importing').map((r) => GrabadoraDB.deleteRecording(r.id))))
+  .catch(() => {})
+  .then(render)
+  .then(() => {
   if (askId) openAsk(askId);
   const pid = params.get('prompt');
   if (pid) openPrompt(pid);

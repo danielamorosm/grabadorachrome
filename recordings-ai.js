@@ -11,7 +11,7 @@ async function aiModels() {
   const s = await getSettings();
   const m = s.aiModels || {};
   return {
-    gemini: m.gemini || AI_PROVIDERS.gemini.defaultModel,
+    gemini: (m.gemini && !/^gemini-(1|2)\./.test(m.gemini)) ? m.gemini : AI_PROVIDERS.gemini.defaultModel, // Google retiró los 1.x y 2.x
     openai: m.openai || AI_PROVIDERS.openai.defaultModel,
     openaiTranscribe: m.openaiTranscribe || AI_PROVIDERS.openai.defaultTranscribeModel,
     claude: m.claude || AI_PROVIDERS.claude.defaultModel,
@@ -62,8 +62,67 @@ function saveTextFile(name, text) {
   });
 }
 
+// ---------- markdown ----------
+const provShort = (p) => (AI_PROVIDERS[p] ? AI_PROVIDERS[p].short : p || '');
+
+/** La mejor transcripción guardada: con hablantes si se separó, si no la original. */
+function bestTranscript(ai) {
+  const sp = ai && ai.results && ai.results.transcript;
+  return { text: (sp && sp.text) || (ai && ai.transcript) || '', by: sp ? sp.by : ai && ai.transcriptBy, at: sp ? sp.at : ai && ai.transcribedAt };
+}
+
+function mdHeader(rec, kind, by, at) {
+  const dur = rec.sampleRate ? rec.samples / rec.sampleRate : 0;
+  const lines = [
+    `# ${rec.title}`, '', `**${kind}**`, '',
+    `- Fecha: ${new Date(rec.startedAt).toLocaleString('es', { dateStyle: 'long', timeStyle: 'short' })}`,
+    `- Duración: ${fmtDuration(dur)}`,
+  ];
+  if (rec.participants && rec.participants.length) lines.push(`- Participantes: ${rec.participants.join(', ')}`);
+  if (rec.context) lines.push(`- Contexto: ${rec.context}`);
+  if (by) lines.push(`- Hecho con: ${provShort(by)}${at ? ' el ' + new Date(at).toLocaleString('es') : ''}`);
+  return lines.join('\n') + '\n\n---\n\n';
+}
+
+/** Transcripción en Markdown: cada intervención en su propio párrafo. */
+function transcriptMarkdown(rec) {
+  const t = bestTranscript(rec.ai);
+  const body = t.text.split(/\n+/).map((l) => l.trim()).filter(Boolean).join('\n\n');
+  return mdHeader(rec, 'Transcripción', t.by, t.at) + body + '\n';
+}
+
+function summaryMarkdown(rec, purpose) {
+  const res = rec.ai && rec.ai.results && rec.ai.results[purpose];
+  const p = PROMPT_PURPOSES.find((x) => x.id === purpose);
+  return mdHeader(rec, p ? p.label : 'Resumen', res && res.by, res && res.at) + ((res && res.text) || '').trim() + '\n';
+}
+
 // ---------- diálogo principal ----------
-PROMPT_PURPOSES.forEach((p) => {
+const aiMode = () => (document.querySelector('input[name="aiMode"]:checked') || {}).value || 'transcript';
+
+function applyMode() {
+  const tOnly = aiMode() === 'transcript';
+  $('aiPurposeRow').classList.toggle('hidden', tOnly);
+  $('aiAnalRow').classList.toggle('hidden', tOnly);
+  const ai = (aiRec && aiRec.ai) || {};
+  const regen = tOnly && !!ai.transcript && !(ai.transcriptRaw && $('aiSpeakers').checked && !(ai.results && ai.results.transcript));
+  const willTranscribe = !ai.transcript || $('aiRedo').checked || regen;
+  const raw = willTranscribe ? $('aiTrans').value === 'openai' : !!ai.transcriptRaw;
+  const hasSpeakers = !willTranscribe && ai.results && ai.results.transcript;
+  $('aiSpeakersRow').classList.toggle('hidden', !(tOnly && raw && !hasSpeakers));
+  const hasSummary = !tOnly && ai.results && ai.results[$('aiPurpose').value];
+  if (!aiCtrl) $('aiRun').textContent = tOnly
+    ? (regen ? '↻ Regenerar transcripción' : (willTranscribe ? '✨ Transcribir' : '✨ Separar hablantes'))
+    : (hasSummary ? '↻ Regenerar resumen' : '✨ Generar resumen');
+  if (!$('aiRun').dataset.noKeys) $('aiRun').disabled = false;
+  // "Volver a transcribir" solo aplica al resumen; en transcripción lo hace el botón Regenerar.
+  $('aiRedoRow').classList.toggle('hidden', tOnly || !ai.transcript);
+  $('aiInstrWrap').hidden = tOnly;
+  $('aiExtra').placeholder = tOnly
+    ? 'Ej. El otro participante se llama Dani · Términos: MOFU, BOFU, CSFacturación · Hablamos en español e inglés'
+    : 'Ej. Enfócate en precios y fechas · Hazlo más corto · Agrega una tabla de pendientes';
+}
+PROMPT_PURPOSES.filter((p) => p.id !== 'transcript').forEach((p) => {
   const o = document.createElement('option');
   o.value = p.id;
   o.textContent = p.label;
@@ -83,40 +142,176 @@ async function fillProviderSelects() {
   const cached = aiRec && aiRec.ai && aiRec.ai.transcript;
   $('aiNoKeys').hidden = !!(trans.length || (cached && have.length));
   if (!trans.length && cached) $('aiTrans').innerHTML = '<option value="">(se usa la transcripción guardada)</option>';
-  $('aiRun').disabled = !have.length || (!trans.length && !cached);
+  const noKeys = !have.length || (!trans.length && !cached);
+  $('aiRun').disabled = noKeys;
+  if (noKeys) $('aiRun').dataset.noKeys = '1'; else delete $('aiRun').dataset.noKeys;
+  // El resumen solo se ofrece si hay alguna IA configurada
+  document.querySelector('input[name="aiMode"][value="summary"]').disabled = !have.length;
+  if (!have.length) document.querySelector('input[name="aiMode"][value="transcript"]').checked = true;
 }
+
+// ---------- reproductor para revisar la transcripción ----------
+let aiText = '';
+let aiLines = [];   // [{t, el}] en orden
+let aiCur = null;
+const STAMP = /^\s*\[(\d{1,2}):(\d{2})(?::(\d{2}))?\]/;
+
+function renderOut(text, stamps) {
+  const out = $('aiOut');
+  aiLines = []; aiCur = null;
+  if (!stamps) { out.textContent = text; return; }
+  out.textContent = '';
+  const frag = document.createDocumentFragment();
+  for (const line of text.split('\n')) {
+    const div = document.createElement('div');
+    div.className = 'ln';
+    const m = line.match(STAMP);
+    if (m) {
+      const t = m[3] !== undefined ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2]);
+      const ts = document.createElement('span');
+      ts.className = 'ts';
+      ts.dataset.t = t;
+      ts.title = 'Escuchar desde aquí';
+      ts.textContent = m[0];
+      div.append(ts, document.createTextNode(line.slice(m[0].length)));
+      aiLines.push({ t, el: div });
+    } else {
+      div.textContent = line || '\u00a0';
+    }
+    frag.append(div);
+  }
+  out.append(frag);
+}
+
+let aiAudioRec = null;
+let aiAudioLoading = null;
+function resetPlayer() {
+  const a = $('aiAudio');
+  a.pause();
+  if (a.src) { URL.revokeObjectURL(a.src); a.removeAttribute('src'); a.load(); }
+  a.hidden = true;
+  $('aiListen').classList.remove('hidden');
+  $('aiListen').disabled = false;
+  $('aiListen').textContent = '▶ Escuchar la llamada';
+  aiAudioRec = null; aiAudioLoading = null;
+}
+function loadPlayer() {
+  if (aiAudioRec === aiRec.id) return Promise.resolve($('aiAudio'));
+  if (aiAudioLoading) return aiAudioLoading;
+  const id = aiRec.id;
+  const btn = $('aiListen');
+  btn.disabled = true;
+  aiAudioLoading = exportRecordingBlob(id, 'wav', 0, (pct) => { btn.textContent = `Preparando audio ${Math.round(pct)}%`; })
+    .then(({ blob }) => {
+      if (!aiRec || aiRec.id !== id) throw new Error('cambió la grabación');
+      const a = $('aiAudio');
+      a.src = URL.createObjectURL(blob);
+      a.hidden = false;
+      btn.classList.add('hidden');
+      aiAudioRec = id;
+      return a;
+    })
+    .catch((e) => { btn.disabled = false; btn.textContent = '▶ Escuchar la llamada'; $('aiErr').textContent = 'No se pudo cargar el audio: ' + e.message; throw e; })
+    .finally(() => { aiAudioLoading = null; });
+  return aiAudioLoading;
+}
+async function playAt(t) {
+  const a = await loadPlayer().catch(() => null);
+  if (!a) return;
+  if (t != null) a.currentTime = Math.max(0, t - 1);
+  a.play().catch(() => {});
+}
+$('aiListen').addEventListener('click', () => playAt(null));
+$('aiOut').addEventListener('click', (e) => {
+  const ts = e.target.closest('.ts');
+  if (ts) playAt(+ts.dataset.t);
+});
+function syncLine(force) {
+  if (!aiLines.length) return;
+  const now = $('aiAudio').currentTime;
+  let lo = 0, hi = aiLines.length - 1, idx = -1;
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (aiLines[mid].t <= now) { idx = mid; lo = mid + 1; } else hi = mid - 1; }
+  const line = idx >= 0 ? aiLines[idx].el : null;
+  if (line === aiCur && !force) return;
+  const out = $('aiOut');
+  // Solo sigue el audio si la línea anterior estaba a la vista (no pelea con tu scroll).
+  const follow = !aiCur || (aiCur.offsetTop >= out.scrollTop && aiCur.offsetTop <= out.scrollTop + out.clientHeight);
+  if (aiCur) aiCur.classList.remove('cur');
+  aiCur = line;
+  if (line) {
+    line.classList.add('cur');
+    if (force) line.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    else if (follow && !$('aiAudio').paused) line.scrollIntoView({ block: 'nearest' });
+  }
+}
+$('aiAudio').addEventListener('timeupdate', () => syncLine(false));
+// Al mover la barra del reproductor, el texto salta a lo que se dice en ese momento.
+$('aiAudio').addEventListener('seeked', () => syncLine(true));
+$('aiDialog').addEventListener('close', resetPlayer);
+
+// ---------- instrucciones editables ----------
+let aiInstrSaved = {};
+const defaultInstr = () => purposeInstructions($('aiPurpose').value, $('aiName').value);
+function fillInstr() {
+  const p = $('aiPurpose').value;
+  $('aiInstr').value = aiInstrSaved[p] || defaultInstr();
+  $('aiInstrReset').hidden = !aiInstrSaved[p];
+}
+$('aiInstrReset').addEventListener('click', async () => {
+  delete aiInstrSaved[$('aiPurpose').value];
+  await patchSettings({ aiInstr: aiInstrSaved });
+  fillInstr();
+});
+$('aiInstr').addEventListener('input', () => { $('aiInstrReset').hidden = false; });
+$('aiName').addEventListener('change', () => { if (!aiInstrSaved[$('aiPurpose').value]) fillInstr(); });
 
 function showResult() {
   const ai = (aiRec && aiRec.ai) || {};
   const purpose = $('aiPurpose').value;
   const res = ai.results && ai.results[purpose];
-  const hasAny = !!(res || ai.transcript);
-  $('aiTabs').classList.toggle('hidden', !hasAny);
+  const tr = bestTranscript(ai);
+  const showSummary = aiMode() === 'summary' && !!res;
+  if (aiTab === 'result' && !showSummary) aiTab = 'transcript';
+  $('aiTabs').classList.toggle('hidden', !(tr.text || showSummary));
+  const rb = $('aiTabs').querySelector('[data-tab="result"]');
+  rb.classList.toggle('hidden', !showSummary);
   $('aiTabs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.tab === aiTab));
-  let text = '';
-  if (aiTab === 'transcript') text = ai.transcript || '';
-  else text = res ? res.text : '';
-  $('aiOut').textContent = text;
-  if (aiTab === 'result' && !res && ai.transcript) $('aiOut').textContent = '';
-  const showActions = !!text;
-  $('aiCopy').classList.toggle('hidden', !showActions);
-  $('aiSave').classList.toggle('hidden', !showActions);
-  if (res && aiTab === 'result') {
-    $('aiNote').textContent = `Generado con ${AI_PROVIDERS[res.by] ? AI_PROVIDERS[res.by].short : res.by} el ${new Date(res.at).toLocaleString('es')}. Pulsa Generar para rehacerlo.`;
+  const text = aiTab === 'result' ? (res ? res.text : '') : tr.text;
+  aiText = text;
+  renderOut(text, aiTab === 'transcript');
+  $('aiPlayer').classList.toggle('hidden', !(aiTab === 'transcript' && text));
+  $('aiCopy').classList.toggle('hidden', !text);
+  $('aiSave').classList.toggle('hidden', !text);
+  $('aiSave').textContent = aiTab === 'result' ? 'Descargar resumen .md' : 'Descargar transcripción .md';
+  if (aiTab === 'result' && res) {
+    $('aiNote').textContent = `Resumen hecho con ${provShort(res.by)} el ${new Date(res.at).toLocaleString('es')}. Pulsa Generar para rehacerlo.`;
+  } else if (tr.text) {
+    $('aiNote').textContent = `Transcripción guardada (${provShort(tr.by)}, ${new Date(tr.at).toLocaleString('es')}). ${aiMode() === 'transcript' ? 'Regenerarla vuelve a enviar el audio y se cobra otra vez; puedes añadir comentarios en Instrucciones.' : 'Resumirla no vuelve a cobrar el audio salvo que marques “Volver a transcribir”.'}`;
   } else {
     $('aiNote').textContent = 'Mantén esta pestaña abierta mientras trabaja la IA.';
   }
-  $('aiRedoRow').classList.toggle('hidden', !ai.transcript);
+  applyMode();
 }
 
-async function openAI(id) {
+async function openAI(id, forceMode) {
+  resetPlayer();
   aiRec = await GrabadoraDB.getRecording(id);
   if (!aiRec) return;
   const s = await getSettings();
   const dur = aiRec.sampleRate ? aiRec.samples / aiRec.sampleRate : 0;
   $('aiSub').textContent = `“${aiRec.title}” · ${fmtDuration(dur)}`;
-  $('aiPurpose').value = s.promptPurpose || 'summary';
+  let pp = s.promptPurpose && s.promptPurpose !== 'transcript' ? s.promptPurpose : 'summary';
+  // Si se abre para resumir y ya hay un resumen guardado, muestra ese.
+  const done = Object.keys((aiRec.ai && aiRec.ai.results) || {}).filter((k) => k !== 'transcript');
+  if (forceMode === 'summary' && done.length && !done.includes(pp)) pp = done[0];
+  $('aiPurpose').value = pp;
+  const mode = forceMode || (s.aiMode === 'summary' ? 'summary' : 'transcript');
+  document.querySelector(`input[name="aiMode"][value="${mode}"]`).checked = true;
+  $('aiSpeakers').checked = s.aiSpeakers !== false;
   $('aiName').value = s.userName || '';
+  aiInstrSaved = Object.assign({}, s.aiInstr);
+  fillInstr();
+  $('aiExtra').value = '';
   $('aiContext').value = aiRec.context || '';
   $('aiRedo').checked = false;
   $('aiConsentRow').classList.toggle('hidden', !!s.aiConsent);
@@ -124,21 +319,96 @@ async function openAI(id) {
   $('aiErr').textContent = '';
   $('aiStep').textContent = '';
   $('aiBarWrap').classList.add('hidden');
-  aiTab = 'result';
+  aiTab = mode === 'summary' ? 'result' : 'transcript';
   await fillProviderSelects();
   showResult();
   $('aiDialog').showModal();
 }
 
 function setBusy(on) {
-  ['aiPurpose', 'aiTrans', 'aiAnal', 'aiName', 'aiContext', 'aiRedo', 'aiOpenKeys', 'aiClose'].forEach((id) => { $(id).disabled = on; });
-  $('aiRun').textContent = on ? 'Cancelar' : '✨ Generar';
+  ['aiPurpose', 'aiTrans', 'aiAnal', 'aiName', 'aiContext', 'aiRedo', 'aiSpeakers', 'aiOpenKeys', 'aiClose', 'aiInstr', 'aiExtra', 'aiInstrReset'].forEach((id) => { $(id).disabled = on; });
+  document.querySelectorAll('input[name="aiMode"]').forEach((r) => { r.disabled = on; });
+  if (on) $('aiRun').textContent = 'Cancelar';
   $('aiRun').classList.toggle('go', !on);
   $('aiBarWrap').classList.toggle('hidden', !on);
   if (!on) $('aiStep').textContent = '';
 }
 const step = (t) => { $('aiStep').textContent = t; };
 const bar = (pct) => { $('aiBar').style.transform = `scaleX(${Math.max(0, Math.min(1, pct))})`; };
+
+/** Pasa las marcas [mm:ss] o [h:mm:ss] relativas de una parte a tiempo absoluto. */
+function shiftStamps(text, off) {
+  return text.replace(/\[(\d{1,2}):(\d{2})(?::(\d{2}))?\]/g, (_, a, b, c) => {
+    const sec = c !== undefined ? (+a) * 3600 + (+b) * 60 + (+c) : (+a) * 60 + (+b);
+    return `[${fmtClock(sec + off)}]`;
+  });
+}
+
+/** Busca el hueco más grande sin texto (en segundos, relativo a la parte). null si la parte está completa. */
+function findHole(text, len) {
+  if (/\[Respuesta cortada por longitud\]/.test(text)) {
+    const last = stampsOf(text).pop() || 0;
+    return [last, len];
+  }
+  const st = stampsOf(text);
+  if (!st.length) return len > 60 ? [0, len] : null;
+  const pts = [0, ...st, len];
+  let best = null;
+  for (let i = 1; i < pts.length; i++) {
+    const gap = pts[i] - pts[i - 1];
+    const limit = i === pts.length - 1 ? 120 : 150; // final o en medio: más de 2–2.5 min sin texto es sospechoso
+    if (gap > limit && (!best || gap > best[1] - best[0])) best = [pts[i - 1], pts[i]];
+  }
+  return best;
+}
+
+function stampsOf(text) {
+  return [...String(text).matchAll(/\[(\d{1,2}):(\d{2})(?::(\d{2}))?\]/g)]
+    .map((m) => (m[3] !== undefined ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2])))
+    .sort((a, b) => a - b);
+}
+
+/** Quita bloques de código, encabezados y comentarios que a veces agrega el modelo. */
+function cleanSegment(text) {
+  const lines = String(text).replace(/```[a-z]*\n?/gi, '').split('\n');
+  const out = [];
+  for (const l of lines) {
+    // Un encabezado o separador después de la transcripción = el modelo empezó a resumir: se corta ahí.
+    if (/^\s*(#|---|\*\*\s*(temas|resumen|nota)|(temas principales|resumen)\s*:)/i.test(l)) { if (out.length) break; continue; }
+    out.push(l);
+  }
+  return out.join('\n').trim();
+}
+
+/** Instrucciones para transcribir una parte del audio (tiempos relativos al inicio de la parte). */
+function segmentPrompt(rec, base, from, to, prevTail) {
+  const me = (base.userName || '').trim() || 'Yo';
+  const people = (base.participants || []).filter(Boolean);
+  const inRange = (t) => t >= from - 5 && t < to;
+  const rel = (t) => fmtClock(Math.max(0, t - from));
+  const L = [
+    `Te adjunto un fragmento de ${fmtClock(to - from)} de una videollamada de trabajo (minuto ${fmtClock(from)} a ${fmtClock(to)} de la llamada completa).`,
+    'Transcribe TODO lo que se dice en este fragmento, palabra por palabra, de principio a fin. No resumas, no omitas partes y no agregues comentarios, títulos ni temas.',
+    `Formato: una línea por intervención: "[mm:ss] Nombre: texto". Las marcas de tiempo cuentan desde el inicio de ESTE fragmento (00:00), no de la llamada.`,
+    `Mi voz (quien grabó) es "${me}". Para los demás usa su nombre si se puede saber; si no, "Participante 1", "Participante 2"… Marca como [inaudible] lo que no se entienda.`,
+  ];
+  if (people.length) L.push(`Participantes: ${people.join(', ')}.`);
+  if (base.context) L.push(`Contexto: ${base.context}.`);
+  const spk = (rec.speakers || []).filter((v) => inRange(v.start));
+  if (spk.length) {
+    L.push('', 'Quién hablaba según Google Meet (tiempos ya relativos a este fragmento):');
+    spk.slice(0, 150).forEach((v) => L.push(`[${rel(v.start)}–${rel(v.end)}] ${v.who}`));
+  }
+  const caps = (typeof cleanCaptions === 'function' ? cleanCaptions(rec.captions) : []).filter((c) => inRange(c.t));
+  if (caps.length) {
+    L.push('', 'Subtítulos de Meet de este tramo (los nombres son fiables; el texto puede tener errores):');
+    caps.slice(0, 300).forEach((c) => L.push(`[${rel(c.t)}] ${c.name}: ${c.text}`));
+  }
+  if (base.extra) L.push('', 'Indicaciones del usuario (respétalas, pero sin dejar de transcribir todo):', base.extra);
+  if (prevTail) L.push('', 'Así terminaba el fragmento anterior (solo para que mantengas los mismos nombres; no lo repitas):', prevTail);
+  L.push('', 'Responde solo con la transcripción, en el idioma en que se habla.');
+  return L.join('\n');
+}
 
 /** Transcribe el audio con Gemini (con hablantes) u OpenAI (por partes, sin hablantes). */
 async function transcribe(rec, provider, base, signal) {
@@ -147,30 +417,60 @@ async function transcribe(rec, provider, base, signal) {
   const kbps = rec.sampleRate > 16000 ? 48 : 32; // suficiente para voz y mucho más ligero
 
   if (provider === 'gemini') {
-    step('Preparando el audio…');
-    const { blob } = await exportRecordingBlob(rec.id, 'mp3', kbps, (p) => bar(p / 100 * 0.25));
-    step(`Subiendo el audio a Gemini (${fmtBytes(blob.size)})…`);
-    bar(0.3);
-    const file = await GrabAI.geminiUpload(key, blob, buildBaseName(rec) + '.mp3', signal);
-    try {
-      step('Gemini está escuchando la llamada. En llamadas largas puede tardar unos minutos…');
-      bar(0.45);
-      const prompt = buildAIPrompt(rec, Object.assign({}, base, { purpose: 'transcript' }));
-      const text = await GrabAI.geminiGenerate(key, models.gemini, [
-        { file_data: { mime_type: file.mimeType || 'audio/mpeg', file_uri: file.uri } },
-        { text: prompt },
-      ], signal);
-      return { text, raw: false };
-    } finally {
-      GrabAI.geminiDelete(key, file.name).catch(() => {}); // no dejar el audio en Google
+    // Por partes de 10 min: con el audio completo Gemini resume y comprime las marcas de tiempo.
+    // Cada parte se revisa: si quedó incompleta se rehace en mitades; lo que no salga queda marcado.
+    const total = rec.samples / rec.sampleRate;
+    const n = Math.max(1, Math.ceil(total / SEG_SECONDS));
+    const out = [];
+    let gaps = 0;
+    const runRange = async (from, to, label) => {
+      if (signal.aborted) throw new DOMException('Cancelado', 'AbortError');
+      step(`Preparando el audio${label}…`);
+      const { blob } = await exportRecordingBlob(rec.id, 'mp3', kbps, null, { start: Math.floor(from * rec.sampleRate), end: Math.min(rec.samples, Math.floor(to * rec.sampleRate)) });
+      step(`Subiendo el audio a Gemini${label}…`);
+      const file = await GrabAI.geminiUpload(key, blob, `${buildBaseName(rec)}-${Math.round(from)}.mp3`, signal);
+      try {
+        step(`Gemini está transcribiendo${label}…`);
+        const prompt = segmentPrompt(rec, base, from, to, out.slice(-6).join('\n'));
+        const text = await GrabAI.geminiGenerate(key, models.gemini, [
+          { file_data: { mime_type: file.mimeType || 'audio/mpeg', file_uri: file.uri } },
+          { text: prompt },
+        ], signal, { maxOutputTokens: 32768 });
+        return cleanSegment(text);
+      } finally {
+        GrabAI.geminiDelete(key, file.name).catch(() => {}); // no dejar el audio en Google
+      }
+    };
+    const doRange = async (from, to, label, depth) => {
+      const text = await runRange(from, to, label);
+      const hole = findHole(text, to - from);
+      if (hole && depth < 2 && to - from > 120) {
+        step(`La parte${label} quedó incompleta; se transcribe de nuevo en tramos más cortos…`);
+        const mid = from + (to - from) / 2;
+        await doRange(from, mid, `${label} · tramo ${fmtClock(from)}–${fmtClock(mid)}`, depth + 1);
+        await doRange(mid, to, `${label} · tramo ${fmtClock(mid)}–${fmtClock(to)}`, depth + 1);
+        return;
+      }
+      out.push(...shiftStamps(text, from).split('\n').filter((l) => l.trim()));
+      if (hole) {
+        gaps++;
+        out.push(`[${fmtClock(from + hole[0])}] ⚠️ [Sin transcribir de ${fmtClock(from + hole[0])} a ${fmtClock(from + hole[1])}: la IA no entregó este tramo o fue silencio]`);
+      }
+    };
+    for (let i = 0; i < n; i++) {
+      const from = i * SEG_SECONDS;
+      await doRange(from, Math.min(total, from + SEG_SECONDS), n > 1 ? ` (parte ${i + 1} de ${n})` : '', 0);
+      bar(((i + 1) / n) * 0.95);
     }
+    if (gaps) out.push('', `⚠️ ${gaps} tramo${gaps > 1 ? 's' : ''} sin transcribir (ver marcas arriba). Puede ser silencio; si no, marca "Volver a transcribir".`);
+    return { text: out.join('\n'), raw: false };
   }
 
   // OpenAI: partes de 10 minutos
   const seg = rec.sampleRate * SEG_SECONDS;
   const n = Math.max(1, Math.ceil(rec.samples / seg));
   const names = [base.userName, ...(rec.participants || [])].filter(Boolean).join(', ');
-  const hint = `Videollamada de trabajo.${names ? ' Participantes: ' + names + '.' : ''}`;
+  const hint = `Videollamada de trabajo.${names ? ' Participantes: ' + names + '.' : ''}${base.extra ? ' ' + base.extra.slice(0, 400) : ''}`;
   const out = [];
   for (let i = 0; i < n; i++) {
     step(`Transcribiendo con ChatGPT: parte ${i + 1} de ${n}…`);
@@ -200,16 +500,27 @@ async function runAI() {
     await patchSettings({ aiConsent: true });
     $('aiConsentRow').classList.add('hidden');
   }
+  const mode = aiMode();
   const purpose = $('aiPurpose').value;
   const trans = $('aiTrans').value;
   const anal = $('aiAnal').value;
-  await patchSettings({ promptPurpose: purpose, aiTranscriber: trans || s.aiTranscriber, aiAnalyzer: anal, userName: $('aiName').value.trim() });
+  await patchSettings({ aiMode: mode, aiSpeakers: $('aiSpeakers').checked, promptPurpose: purpose, aiTranscriber: trans || s.aiTranscriber, aiAnalyzer: anal, userName: $('aiName').value.trim() });
   const context = $('aiContext').value.trim();
   if (context !== (rec.context || '')) {
     rec.context = context;
     await GrabadoraDB.updateRecording(rec.id, { context });
   }
-  const base = { userName: $('aiName').value, participants: rec.participants || [], context, includeCaptions: true };
+  const extra = $('aiExtra').value.trim();
+  const base = { userName: $('aiName').value, participants: rec.participants || [], context, includeCaptions: true, extra };
+  // Instrucciones del resumen: se guardan si difieren de las originales.
+  const instrText = $('aiInstr').value.trim();
+  const custom = mode === 'summary' && instrText && instrText !== defaultInstr().trim();
+  if (mode === 'summary') {
+    if (custom) aiInstrSaved[purpose] = instrText; else delete aiInstrSaved[purpose];
+    await patchSettings({ aiInstr: aiInstrSaved });
+  }
+  const ai0 = rec.ai || {};
+  const regenTranscript = mode === 'transcript' && !!ai0.transcript && !(ai0.transcriptRaw && $('aiSpeakers').checked && !(ai0.results && ai0.results.transcript));
 
   $('aiErr').textContent = '';
   aiCtrl = new AbortController();
@@ -219,31 +530,36 @@ async function runAI() {
   try {
     await ensureUnlocked();
     rec.ai = rec.ai || {};
-    if (!rec.ai.transcript || $('aiRedo').checked) {
+    if (!rec.ai.transcript || regenTranscript || (mode === 'summary' && $('aiRedo').checked)) {
       if (!trans) throw new Error('Configura una clave de Gemini o ChatGPT para transcribir.');
       const t = await transcribe(rec, trans, base, signal);
       rec.ai = Object.assign(rec.ai, { transcript: t.text, transcriptRaw: t.raw, transcriptBy: trans, transcribedAt: Date.now() });
+      if (rec.ai.results) delete rec.ai.results.transcript; // la versión con hablantes era de la transcripción anterior
       await GrabadoraDB.updateRecording(rec.id, { ai: rec.ai });
       $('aiRedo').checked = false;
     }
 
-    let text;
-    let by = anal;
-    if (purpose === 'transcript' && !rec.ai.transcriptRaw) {
-      text = rec.ai.transcript; // Gemini ya la entregó con hablantes
-      by = rec.ai.transcriptBy;
-    } else {
-      const models = await aiModels();
-      const key = await GrabVault.getKey(anal);
-      step(`${AI_PROVIDERS[anal].short} está ${purpose === 'transcript' ? 'identificando a cada hablante' : 'analizando la llamada'}…`);
+    const models = await aiModels();
+    const ask = async (p, label) => {
+      const key = await GrabVault.getKey(anal || rec.ai.transcriptBy);
+      const who = anal || rec.ai.transcriptBy;
+      step(`${AI_PROVIDERS[who].short} está ${label}…`);
       bar(0.75);
-      const prompt = buildAIPrompt(rec, Object.assign({}, base, { purpose, transcriptText: rec.ai.transcript, transcriptRaw: rec.ai.transcriptRaw }));
-      text = await GrabAI.chat(anal, key, models[anal], prompt, signal);
+      const prompt = buildAIPrompt(rec, Object.assign({}, base, { purpose: p, transcriptText: rec.ai.transcript, transcriptRaw: rec.ai.transcriptRaw, instructions: p === purpose && custom ? instrText : '' }));
+      const text = await GrabAI.chat(who, key, models[who], prompt, signal);
+      rec.ai.results = Object.assign({}, rec.ai.results, { [p]: { text, by: who, at: Date.now() } });
+      await GrabadoraDB.updateRecording(rec.id, { ai: rec.ai });
+    };
+
+    if (mode === 'transcript') {
+      const sp = rec.ai.results && rec.ai.results.transcript;
+      if (rec.ai.transcriptRaw && $('aiSpeakers').checked && !sp) await ask('transcript', 'identificando a cada hablante');
+      aiTab = 'transcript';
+    } else {
+      await ask(purpose, 'resumiendo la llamada');
+      aiTab = 'result';
     }
     bar(1);
-    rec.ai.results = Object.assign({}, rec.ai.results, { [purpose]: { text, by, at: Date.now() } });
-    await GrabadoraDB.updateRecording(rec.id, { ai: rec.ai });
-    aiTab = 'result';
   } catch (e) {
     $('aiErr').textContent = e.name === 'AbortError' ? 'Cancelado.' : (e.message || String(e));
   } finally {
@@ -255,7 +571,12 @@ async function runAI() {
 }
 
 $('aiRun').addEventListener('click', runAI);
-$('aiPurpose').addEventListener('change', () => { aiTab = 'result'; showResult(); });
+$('aiPurpose').addEventListener('change', () => { aiTab = 'result'; fillInstr(); showResult(); });
+document.querySelectorAll('input[name="aiMode"]').forEach((r) => r.addEventListener('change', () => {
+  aiTab = aiMode() === 'summary' ? 'result' : 'transcript';
+  showResult();
+}));
+['aiTrans', 'aiRedo', 'aiSpeakers'].forEach((id) => $(id).addEventListener('change', applyMode));
 $('aiTabs').addEventListener('click', (e) => {
   const b = e.target.closest('[data-tab]');
   if (!b) return;
@@ -266,15 +587,20 @@ $('aiClose').addEventListener('click', () => $('aiDialog').close());
 $('aiDialog').addEventListener('cancel', (e) => { if (aiCtrl) e.preventDefault(); });
 $('aiOpenKeys').addEventListener('click', () => openKeys());
 $('aiCopy').addEventListener('click', async () => {
-  await navigator.clipboard.writeText($('aiOut').textContent).catch(() => {});
+  await navigator.clipboard.writeText(aiText).catch(() => {});
   $('aiCopy').textContent = '¡Copiado!';
   setTimeout(() => { $('aiCopy').textContent = 'Copiar'; }, 1800);
 });
 $('aiSave').addEventListener('click', () => {
   if (!aiRec) return;
-  const p = PROMPT_PURPOSES.find((x) => x.id === $('aiPurpose').value);
-  const suffix = aiTab === 'transcript' ? 'transcripcion' : (p ? p.label.split(' (')[0].toLowerCase() : 'resultado');
-  saveTextFile(`${buildBaseName(aiRec)} - ${suffix}.md`, `# ${aiRec.title}\n\n${$('aiOut').textContent}\n`);
+  if (aiTab === 'result') {
+    const purpose = $('aiPurpose').value;
+    const p = PROMPT_PURPOSES.find((x) => x.id === purpose);
+    const suffix = p ? p.label.split(' (')[0].toLowerCase() : 'resumen';
+    saveTextFile(`${buildBaseName(aiRec)} - ${suffix}.md`, summaryMarkdown(aiRec, purpose));
+  } else {
+    saveTextFile(`${buildBaseName(aiRec)} - transcripcion.md`, transcriptMarkdown(aiRec));
+  }
 });
 
 // ---------- configurar claves ----------
