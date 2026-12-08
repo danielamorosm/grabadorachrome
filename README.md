@@ -42,7 +42,7 @@ The interface is in English, or in Spanish if your browser is set to Spanish.
 
 ## Install
 
-**Chrome Web Store:** coming soon (updates itself). <!-- TODO: store listing link -->
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/grabadora-de-llamadas/fnllgbmiblbghlnfahmbgkffaombniho)** (updates itself).
 
 Meanwhile, from the source code:
 

@@ -40,7 +40,7 @@ La historia completa, con tutorial paso a paso, está en el blog: **[Grabar vide
 
 ## Instalar
 
-**Chrome Web Store:** muy pronto (se actualiza sola). <!-- TODO: enlace a la ficha -->
+**[Instalar desde Chrome Web Store](https://chromewebstore.google.com/detail/grabadora-de-llamadas/fnllgbmiblbghlnfahmbgkffaombniho)** (se actualiza sola).
 
 Mientras tanto, desde el código:
 
