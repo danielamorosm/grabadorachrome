@@ -5,6 +5,9 @@ const OFFSCREEN_URL = 'offscreen.html';
 const IDLE = { status: 'idle' };
 
 // ---------- estado ----------
+// Llamadas en el navegador donde se sigue el botón de micrófono (debe coincidir con manifest.json)
+const CALL_URL = /^https:\/\/([a-z0-9-]+\.)*(meet\.google\.com|teams\.microsoft\.com|teams\.live\.com|teams\.cloud\.microsoft|zoom\.us)\//i;
+
 async function getSettings() {
   const { settings } = await chrome.storage.local.get('settings');
   return Object.assign({}, GRAB_DEFAULTS, settings || {});
@@ -163,9 +166,12 @@ async function startRecording(tab) {
     sampleRate: res.sampleRate,
   });
   await injectWidget(tab.id);
+  // Por si la pestaña de la llamada se abrió antes de instalar/recargar la extensión
   if (/^https:\/\/meet\.google\.com\//.test(tab.url || '')) {
-    // Por si la pestaña de Meet se abrió antes de instalar/recargar la extensión
     chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content/meet-detector.js'] }).catch(() => {});
+  }
+  if (CALL_URL.test(tab.url || '')) {
+    chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, files: ['content/mic-sync.js'] }).catch(() => {});
   }
 
   if (settings.includeMic && !res.micOk) {
@@ -311,6 +317,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           await toOffscreen({ type: 'meet', speaking: msg.speaking, captions: msg.captions }).catch(() => {});
         }
         return null;
+      }
+      case 'CALL_MIC': {
+        // Micrófono silenciado/activado en Meet, Teams o Zoom (content/mic-sync.js).
+        // Solo llegan cambios: el botón del widget sigue funcionando por su cuenta.
+        const st = await getState();
+        const settings = await getSettings();
+        if (settings.syncCallMic && fromTabId === st.tabId && st.includeMic && st.micOk &&
+            (st.status === 'recording' || st.status === 'paused') && !!st.micMuted !== !!msg.muted) {
+          return setMicMuted(!!msg.muted);
+        }
+        return { ok: false };
       }
       case 'MEET_ENDED': {
         const st = await getState();

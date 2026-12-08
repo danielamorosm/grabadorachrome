@@ -824,6 +824,12 @@
   "set_autoStopDesc": {
     "message": "Detecta el fin de la llamada"
   },
+  "set_syncMic": {
+    "message": "Silenciar junto con la llamada"
+  },
+  "set_syncMicDesc": {
+    "message": "Si te silencias en Meet, Teams o Zoom, no se graba tu voz"
+  },
   "set_fmtAsk": {
     "message": "Preguntar"
   },

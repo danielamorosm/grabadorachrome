@@ -824,6 +824,12 @@
   "set_autoStopDesc": {
     "message": "Detects when the call ends"
   },
+  "set_syncMic": {
+    "message": "Mute along with the call"
+  },
+  "set_syncMicDesc": {
+    "message": "When you mute yourself in Meet, Teams or Zoom, your voice isn't recorded"
+  },
   "set_fmtAsk": {
     "message": "Ask"
   },

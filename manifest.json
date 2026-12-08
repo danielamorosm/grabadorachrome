@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_appName__",
   "short_name": "__MSG_appShortName__",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "default_locale": "en",
   "author": "Daniel Amorós",
   "homepage_url": "https://danielamoros.com/",
@@ -43,6 +43,18 @@
       "matches": ["https://meet.google.com/*"],
       "js": ["content/meet-detector.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://*.zoom.us/*"
+      ],
+      "js": ["content/mic-sync.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ]
 }

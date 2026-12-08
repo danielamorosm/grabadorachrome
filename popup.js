@@ -74,6 +74,7 @@ function renderSettings() {
   $('includeMic').checked = !!settings.includeMic;
   $('micDeviceRow').classList.toggle('hidden', !settings.includeMic);
   $('autoStopMeet').checked = !!settings.autoStopMeet;
+  $('syncCallMic').checked = !!settings.syncCallMic;
   $('saveAs').checked = !!settings.saveAs;
   $('mp3Kbps').value = String(settings.mp3Kbps);
   if (document.activeElement !== $('folder')) $('folder').value = settings.folder || '';
@@ -169,6 +170,7 @@ document.querySelectorAll('.seg[data-setting]').forEach((seg) => {
 });
 $('includeMic').addEventListener('change', (e) => saveSettings({ includeMic: e.target.checked }));
 $('autoStopMeet').addEventListener('change', (e) => saveSettings({ autoStopMeet: e.target.checked }));
+$('syncCallMic').addEventListener('change', (e) => saveSettings({ syncCallMic: e.target.checked }));
 $('saveAs').addEventListener('change', (e) => saveSettings({ saveAs: e.target.checked }));
 $('mp3Kbps').addEventListener('change', (e) => saveSettings({ mp3Kbps: Number(e.target.value) }));
 $('micDevice').addEventListener('change', (e) => saveSettings({ micDeviceId: e.target.value }));
